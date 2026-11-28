@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kernel!</title>
-  <link rel="icon" id="site-favicon" href="https://i.imgur.com/QCcql0D.png">
+  <link rel="icon" id="site-favicon" href="https://i.imgur.com/gb72NVJ.png">
 
   <script src="https://kit.fontawesome.com/686a5a8044.js" crossorigin="anonymous"></script>
     <style>
@@ -97,8 +97,8 @@
 }
 
 .brand-group img {
-    width: 38px;
-    height: 38px;
+    width: 48px;
+    height: 48px;
     object-fit: contain;
 }
 .nav-links {
@@ -1827,7 +1827,7 @@ strong:hover {
 
     <nav class="navbar">
 <div class="brand-group">
-    <img src="https://i.imgur.com/QCcql0D.png.com"
+    <img src="https://i.imgur.com/gb72NVJ.png"
          alt="Kernel logo" class="brandimg-hover" onclick="DefNotEasterEgg()">
     <div class="brand">Kernel!</div>
 </div>
@@ -1945,6 +1945,7 @@ strong:hover {
         <button type="button" class="liquid-ass-btn" data-source="truffled" onclick="selectGameSource('truffled')">Truffled</button>
         <button type="button" class="liquid-ass-btn" data-source="seraph" onclick="selectGameSource('seraph')">Seraph</button>
         <button type="button" class="liquid-ass-btn" data-source="prenite" onclick="selectGameSource('prenite')">Prenite *HUGE*</button>
+        <button type="button" class="liquid-ass-btn" data-source="ummblocked" onclick="selectGameSource('ummblocked')">UmmBlocked</button>
         <button type="button" class="liquid-ass-btn" onclick="LoadEmbed('https://gn-math.dev/games.html', 'GN-Math');">gn-math *likely broken*</button>
         
         
@@ -2009,7 +2010,7 @@ strong:hover {
                                     <input type="text" class="tab-custom-icon" id="site-icon-url" placeholder="Enter an image URL" oninput="changeSiteIcon(this.value)">
                                     <div class="tab-presets">
                                         <button class="tab-preset active" id="preset-kernel" onclick="pickTabPreset('kernel')" title="Kernel!">
-                                            <img src="https://i.imgur.com/QCcql0D.png">
+                                            <img src="https://i.imgur.com/gb72NVJ.png">
                                         </button>
                                         <button class="tab-preset" id="preset-google" onclick="pickTabPreset('google')" title="Google">
                                             <img src="https://www.google.com/favicon.ico" alt="Google">
@@ -2486,10 +2487,10 @@ const ACCENT_COLORS = {
     purple:  { base: '#9b5de5', soft: '#3a2a5c' }
 };
 const ACCENT_LOGOS = {
-    default: 'https://i.imgur.com/QCcql0D.png',
+    default: 'https://i.imgur.com/gb72NVJ.png',
     purple:  'https://i.imgur.com/3Eb1OWG.png',
     green:   'https://i.imgur.com/Ka2RsLi.png',
-    custom:  'https://i.imgur.com/QCcql0D.png' // for custom accent colors the image in the top left willl be the default blue, bc using css filters for it looks pretty bad
+    custom:  'https://i.imgur.com/gb72NVJ.png' // for custom accent colors the image in the top left willl be the default blue, bc using css filters for it looks pretty bad
 };
 
 function SoftAccent(hexColor, brightnessShift) {
@@ -2506,6 +2507,7 @@ const gridsBuilt = { games: false, apps: false };
 const source_urls = {
     oneKh0: 'https://1kh0.github.io/config/games.json',
     prenite: 'https://raw.githubusercontent.com/greentidestack/kernel-games/main/game-sources/prenite.json',
+    ummblocked: 'https://raw.githubusercontent.com/greentidestack/kernel-games/refs/heads/main/game-sources/ummblocked.json',
     quasar: 'https://api.spf50krem.com/games/v1/providers/quasar',
     ckv: 'https://api.spf50krem.com/games/v1/providers/ckv',
     ugs: 'https://api.spf50krem.com/games/v1/providers/ugs',
@@ -2527,6 +2529,9 @@ let selectedGameSource = 'kernel';
 let preniteGames = [];
 let preniteLoadPromise = null;
 let preniteSearchRequest = 0;
+let ummblockedGames = [];
+let ummblockedLoadPromise = null;
+let ummblockedSearchRequest = 0;
 const PRENITE_BASE_URL = 'https://prenite.tech/';
 let luminInitialized = false;
 let luminInitializing = false;
@@ -2544,12 +2549,13 @@ function normalizeImportedGame(name, url, image) {
 function getSelectedGameList() {
     if (selectedGameSource === '1kh0') return [...ImportedGames];
     if (selectedGameSource === 'prenite') return [...preniteGames];
+    if (selectedGameSource === 'ummblocked') return [...ummblockedGames];
     if (achromaProviders[selectedGameSource]) return [...achromaProviders[selectedGameSource].games];
     return [...LeGames];
 }
 
 function selectGameSource(source) {
-    if (!['kernel', '1kh0', 'lumin', 'prenite', ...Object.keys(achromaProviders)].includes(source)) return;
+    if (!['kernel', '1kh0', 'lumin', 'prenite', 'ummblocked', ...Object.keys(achromaProviders)].includes(source)) return;
     selectedGameSource = source;
 
     document.querySelectorAll('.liquid-ass-btn[data-source]').forEach(button => {
@@ -2563,6 +2569,7 @@ function selectGameSource(source) {
         searchInput.placeholder = source === 'lumin'
             ? 'Search Lumin games...'
             : source === 'prenite' ? 'Search Prenite games...'
+            : source === 'ummblocked' ? 'Search UmmBlocked games...'
             : achromaProviders[source] ? `Search ${achromaProviders[source].name} games...` : 'Search games...';
     }
     if (randomButton) randomButton.disabled = source === 'lumin';
@@ -2573,6 +2580,8 @@ function selectGameSource(source) {
         initializePreniteGames('');
     } else if (achromaProviders[source]) {
         initializeAchromaGames(source, '');
+    } else if (source === 'ummblocked') {
+    initializeUmmblockedGames('');
     } else if (gridsBuilt.games) {
         const games = getSelectedGameList();
         buildGrid(sortMode === 'alpha' ? sortGames(games) : games, 'recommended-games-grid');
@@ -2588,6 +2597,10 @@ function filterGamesBySource(query) {
         initializePreniteGames(query);
         return;
     }
+    if (selectedGameSource === 'ummblocked') {
+    initializeUmmblockedGames(query);
+    return;
+}
     if (achromaProviders[selectedGameSource]) {
         initializeAchromaGames(selectedGameSource, query);
         return;
@@ -2830,6 +2843,70 @@ async function initializePreniteGames(query = '') {
     }
 }
 
+
+async function initializeUmmblockedGames(query = '') {
+    const grid = document.getElementById('recommended-games-grid');
+    if (!grid) return;
+
+    const requestId = ++ummblockedSearchRequest;
+    grid.innerHTML = '<div style="color:var(--text-sub);padding:16px;">Loading UmmBlocked games...</div>';
+
+    try {
+        if (!ummblockedLoadPromise) {
+            ummblockedLoadPromise = fetch(source_urls.ummblocked)
+                .then(response => {
+                    if (!response.ok) throw new Error('UmmBlocked returned ' + response.status);
+                    return response.json();
+                })
+                .then(catalog => {
+                    if (!Array.isArray(catalog)) {
+                        throw new Error('The UmmBlocked response was not a JSON array.');
+                    }
+
+                    const imported = [];
+
+                    catalog.forEach(game => {
+                        if (!game || typeof game !== 'object') return;
+
+                        const normalized = normalizeImportedGame(
+                            game.name,
+                            game.url,
+                            game.image
+                        );
+
+                        if (normalized) imported.push(normalized);
+                    });
+
+                    ummblockedGames = imported;
+                    console.log('Loaded UmmBlocked games:', ummblockedGames.length);
+                    return ummblockedGames;
+                })
+                .catch(error => {
+                    ummblockedLoadPromise = null;
+                    throw error;
+                });
+        }
+
+        await ummblockedLoadPromise;
+        if (requestId !== ummblockedSearchRequest || selectedGameSource !== 'ummblocked') return;
+
+        const normalizedSearch = query.trim().toLowerCase();
+        let matchingGames = normalizedSearch
+            ? ummblockedGames.filter(game => game.name.toLowerCase().includes(normalizedSearch))
+            : ummblockedGames;
+
+        if (sortMode === 'alpha') matchingGames = sortGames(matchingGames);
+
+        buildGrid(matchingGames, 'recommended-games-grid');
+
+    } catch (error) {
+        if (requestId !== ummblockedSearchRequest || selectedGameSource !== 'ummblocked') return;
+        console.error('Could not load the UmmBlocked game catalog:', error);
+        grid.innerHTML = '<div style="color:var(--text-sub);padding:16px;">Could not load UmmBlocked games. Check the catalog URL and browser console for details.</div>';
+    }
+}
+
+
 async function LoadOtherGameSource() {
     const [oneKh0Result] = await Promise.allSettled([
         fetch(source_urls.oneKh0).then(response => {
@@ -3008,7 +3085,7 @@ function buildGrid(gamesList, gridElementId) {
             gameImage.dataset.failed = 'true';
             const imageFallback = document.createElement('div');
             imageFallback.className = 'card-img-fallback';
-            imageFallback.innerHTML = '<h4 style="font-weight: normal;">Image unavailable</h4><br><br><h6 style="font-weight: normal;">This is a problem on my end if the selected source is Kernel, otherwise the other game server needs to add an image URL for this game</h6>';
+            imageFallback.innerHTML = '<h4 style="font-weight: normal;">Image unavailable</h4><br><br><h6 style="font-weight: normal;">This is a problem on my end if the selected source is Kernel, otherwise the other game source needs fix this</h6>';
             gameTile.insertBefore(imageFallback, gameNameText);
             gameImage.remove();
         });
@@ -3900,7 +3977,7 @@ document.querySelectorAll('.brand-group img, #site-logo').forEach(img => {
 const tabPresets = {
     kernel: {
         name: 'Kernel!',
-        icon: 'https://i.imgur.com/QCcql0D.png'
+        icon: 'https://i.imgur.com/gb72NVJ.png'
     },
     // fahhhhhhhhhhhhhhhh
     google: {
