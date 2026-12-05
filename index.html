@@ -68,7 +68,7 @@
                 ),
                 radial-gradient(
                     ellipse 60% 65% at 90% 85%,
-                    color-mix(in srgb, #e04450 13%, transparent),
+                    color-mix(in srgb, #f53d4b 13%, transparent),
                     transparent 70%
                 ),
                 radial-gradient(
@@ -524,43 +524,72 @@
             border: none;
         }
 
-        .settings-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 20px;
-        }
 
-        .settings-sections-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            column-gap: 64px;
-            row-gap: 0;
-        }
+.settings-sections-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 32px;
+    row-gap: 0;
+}
 
-        .settings-section {
-            min-width: 0;
-            margin-bottom: 32px;
-        }
+.settings-section {
+    min-width: 0;
+    margin-bottom: 32px;
+    grid-column: span 2;
+}
 
-        @media (max-width: 900px) {
-            .settings-sections-grid {
-                grid-template-columns: 1fr;
-            }
-        }
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
 
-        .settings-section:first-child .settings-card.square:first-child .tab-name-input,
-        .settings-section:first-child .settings-card.square:first-child .tab-custom-icon {
-            margin-bottom: 8px;
-        }
+.appearance-settings {
+    grid-column: span 3;
+}
 
-        .settings-section-title {
-            margin-bottom: 16px;
-            padding-left: 10px;
-            border-left: 4px solid var(--accent);
-            color: var(--text-main);
-            font-size: 1.2rem;
-            font-weight: 600;
-        }
+.appearance-settings .settings-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.games-settings {
+    grid-column: span 1;
+}
+
+.games-settings .settings-grid {
+    grid-template-columns: 1fr;
+}
+
+.settings-section:first-child .settings-card.square:first-child .tab-name-input,
+.settings-section:first-child .settings-card.square:first-child .tab-custom-icon {
+    margin-bottom: 8px;
+}
+
+.settings-section-title {
+    margin-bottom: 16px;
+    padding-left: 10px;
+    border-left: 4px solid var(--accent);
+    color: var(--text-main);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .settings-sections-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-section,
+    .appearance-settings,
+    .games-settings {
+        grid-column: span 1;
+    }
+
+    .appearance-settings .settings-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+}
+
 
         .settings-card {
           /* fahfah */
@@ -1950,7 +1979,7 @@ strong:hover {
                         <li>Some other hotfixes</li>
                         <li>Wow</li>
                         <li>Way better christmas theme!</li>
-                        <li>I AM SO SORRY PLEASE DO NOT LOOK AT THE SETTINGS PAGE.</li>
+                        <li>Settings page is much nicer</li>
                     </ul>
                 </div>
                 
@@ -2017,7 +2046,7 @@ strong:hover {
     <h2 class="section-header" style="margin-bottom: 30px;">Settings</h2>
     <div class="settings-sections-grid">
 
-            <section class="settings-section">
+        <section class="settings-section appearance-settings">
         <h3 class="settings-section-title">Appearance</h3>
         <div class="settings-grid">
             <div class="settings-card square">
@@ -2035,7 +2064,7 @@ strong:hover {
             <div class="settings-card square">
                 <div>
                     <h3><i class="fa-solid fa-snowflake" style="margin-right: 5px;"></i>Christmas Theme</h3>
-                    <p>Switch the seasonal background, constellation lines and Kernel branding on or off</p>
+                    <p>Switch the seasonal background giving Kernel the hat, constellations and the background green and red on or off</p>
                 </div>
                 <div class="config-btn-group">
                     <button class="config-toggle-btn active" id="btn-christmas-on" onclick="ToggleChristmasTheme(true)">On</button>
@@ -2055,6 +2084,22 @@ strong:hover {
         </div>
     </section>
     
+<section class="settings-section games-settings">
+    <h3 class="settings-section-title">Games</h3>
+    <div class="settings-grid">
+        <div class="settings-card square">
+            <div>
+                <h3><i class="fa-solid fa-arrow-down-a-z" style="margin-right: 5px;"></i>Games Sorting</h3>
+                <p>Sort games alphabetically (slightly laggy to change)</p>
+            </div>
+            <div class="config-btn-group">
+                <button class="config-toggle-btn active" id="btn-sort-default" onclick="ToggleAZ('default')">Default</button>
+                <button class="config-toggle-btn" id="btn-sort-alpha" onclick="ToggleAZ('alpha')">A-Z</button>
+            </div>
+        </div>
+    </div>
+</section>
+
     <section class="settings-section">
         <h3 class="settings-section-title">Cloaking</h3>
         <div class="settings-grid">
@@ -2116,32 +2161,6 @@ strong:hover {
                 <div class="config-btn-group">
                     <button class="config-toggle-btn" id="btn-confirm-close-on" onclick="CloseConfirmation(true)">On</button>
                     <button class="config-toggle-btn active" id="btn-confirm-close-off" onclick="CloseConfirmation(false)">Off</button>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section class="settings-section">
-        <h3 class="settings-section-title">Games</h3>
-        <div class="settings-grid">
-            <div class="settings-card square">
-                <div>
-                    <h3><i class="fa-solid fa-arrow-down-a-z" style="margin-right: 5px;"></i>Games Sorting</h3>
-                    <p>Sort games alphabetically (slightly laggy to change)</p>
-                </div>
-                <div class="config-btn-group">
-                    <button class="config-toggle-btn active" id="btn-sort-default" onclick="ToggleAZ('default')">Default</button>
-                    <button class="config-toggle-btn" id="btn-sort-alpha" onclick="ToggleAZ('alpha')">A-Z</button>
-                </div>
-            </div>
-            <div class="settings-card square">
-                <div>
-                    <h3><i class="fa-regular fa-circle-question" style="margin-right: 5px;"></i>Looking for a game?</h3>
-                    <p>Can't find a game you'd like to play? Make an issue in the Kernel GitHub repository and suggest it. Feel free to also report any bugs here</p>
-                </div>
-                <div class="config-btn-group">
-                    <a class="config-toggle-btn" href="https://github.com/greentidestack/kernel-games/issues" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">
-                        <i class="fa-brands fa-github" style="margin-right:6px;"></i>Make an Issue
-                    </a>
                 </div>
             </div>
         </div>
