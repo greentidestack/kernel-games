@@ -1883,7 +1883,7 @@ strong:hover {
         <button class="context-button" onclick="openKernelSearch()"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></button>
         <button class="context-button" onclick="toggleKernelFullscreen()"><i class="fa-solid fa-expand"></i><span>Fullscreen</span></button>
         <button class="context-button" onclick="openRandomGame()"><i class="fa-solid fa-dice"></i>Open Random Game</button>
-        <button class="context-button" onclick="quickClassroomCloak()"><i class="fa-solid fa-graduation-cap"></i><span>Quick Tab Cloak</span></button>
+        <button class="context-button" onclick="QuickCloak()"><i class="fa-solid fa-graduation-cap"></i><span>Quick Tab Cloak</span></button>
     </div>
 
 
@@ -2213,6 +2213,7 @@ strong:hover {
                 <select class="frame-server-select" id="frame-server-select" onchange="onServerChange(this.value)" style="display:none;"></select>
             </div>
             <div class="frame-controls" id="game-frame-controls">
+                <button class="frame-ctrl-btn" style="width: 150px"  onclick="QuickCloak()"><i class="fa-solid fa-graduation-cap" style="margin-right: 3px;"></i> Quick Tab Cloak</button>
                 <button class="frame-ctrl-btn" onclick="toggleFullscreen()" title="Fullscreen"><i class="fa-solid fa-expand"></i></button>
                 <button class="frame-ctrl-btn" onclick="minimizeFrame()" title="Minimize"><i class="fa-solid fa-minus"></i></button>
                 <button class="frame-ctrl-btn frame-close-btn" onclick="closeFrame()" title="Close"><i class="fa-solid fa-xmark"></i></button>
@@ -4620,7 +4621,7 @@ function toggleKernelFullscreen() {
     }
 }
 
-function quickClassroomCloak() {
+function QuickCloak() {
     pickTabPreset('classroom');
 }
 
