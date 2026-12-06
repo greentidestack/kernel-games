@@ -4,12 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Kernel is a great unblocked gaming site with all of your needs!">
     <title>Kernel!</title>
   <link rel="icon" id="site-favicon" href="https://i.imgur.com/gb72NVJ.png">
 
   <script src="https://kit.fontawesome.com/686a5a8044.js" crossorigin="anonymous"></script>
     <style>
 @import url('https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+
+
         :root {
             --bg-main: #1f1f1f;
             --bg-card: #2d2d2d;
@@ -460,11 +464,17 @@
             border: 2px solid rgba(130, 130, 130, 0.2);
             position: relative;
         }
+        
+        .game-zone:hover img {
+            filter: blur(6px);
+            /* ig it looks cool? somewhat */
+        }
 
         .game-zone:hover {
             /*game-card hover */
             /*used to be grid-card*/
-            transform: scale(1.05);
+            /*????*/
+            transform: rotate(-2deg);
             background-color: #444444;
         }
         .game-zone:active {
@@ -479,10 +489,9 @@
     transition: 0.2s all ease;
 }
 
-        .card-img:hover {
-              filter: blur(6px); 
-              /* ig it looks cool? somewhat */
-        }
+        /*.card-img:hover {*/
+              /*filter: blur(6px); */
+        /*}*/
 
         .card-img-fallback {
             width: 100%;
@@ -1917,7 +1926,7 @@ strong:hover {
     <div id="view-home" class="view active">
         <div class="home-content">
             <h1 class="home-title"><i class="fa-solid fa-magnifying-glass" style="margin-right: 10px;"></i>Welcome to <strong>Kernel!</strong></h1>
-            <div class="splash-msg" id="splash-msg" onclick="rollSplash()"></div>
+            <div class="splash-msg" id="splash-msg" onclick="RollSplash()"></div>
         <div class="omnibox-container">
             <input type="text" class="omnibox" id="search-input" placeholder="Press L or click here to search Kernel/Google or enter a URL" oninput="onSearchInput(event)" onkeydown="onSearchKey(event)" onblur="hideSuggestionsDelayed()" autocomplete="off">
             <div class="search-suggestions" id="search-suggestions"></div>
@@ -1969,18 +1978,17 @@ strong:hover {
                     </button>
                 </div>
                 <div class="updlog-entry">
-                    <h3>December 4 2026</h3>
+                    <h3>December 6, 2026</h3>
                     <ul>
-                        <li>Added a suggestion form to the games</li>
-                        <li>New servers for some games</li>
+                        <li>Added a suggestion form to the games + new servers for some games</li>
                         <li>Ate some cereal</li>
-                        <li>New splash messsages. Theyre funny (i think)</li>
+                        <li>Background particles are a bit speedier</li>
+                        <li>Much new splash messsages. Theyre funny (i think)</li>
                         <li>Added Monochrome music (srry took this long)</li>
-                        <li>Some other hotfixes</li>
                       <li>Added Cayley's Flight Sim</li>
                         <li>Wow</li>
                         <li>Way better christmas theme!</li>
-                        <li>Settings page is much nicer</li>
+                        <li>Settings page is much better (because of a 3rd setting) and so are the game card animations</li>
                     </ul>
                 </div>
                 
@@ -2030,7 +2038,7 @@ strong:hover {
         <div class="info-icon-wrap">
             <i class="fa-solid fa-circle-info info-icon" id="info-icon2" onclick="toggleInfoPopup(event, 'info-popup2')"></i>
             <div class="info-popup" id="info-popup2">
-                Game sources that say *huge* have a massive game library, they can take a while to load or just not work at all. Low end devices have this and I recommend switching to another smaller game source
+                Game sources that say *huge* have a massive game library, they can take a while to load or just not work at all. Low end devices have this and I recommend switching to another smaller game source if it doesn't load after a while
             </div>
         </div>
     </div>
@@ -2065,7 +2073,7 @@ strong:hover {
             <div class="settings-card square">
                 <div>
                     <h3><i class="fa-solid fa-snowflake" style="margin-right: 5px;"></i>Christmas Theme</h3>
-                    <p>Switch the seasonal background giving Kernel the hat, constellations and the background green and red on or off</p>
+                    <p>Switch the seasonal background giving Kernelly the hat, constellations and the background green and red on or off</p>
                 </div>
                 <div class="config-btn-group">
                     <button class="config-toggle-btn active" id="btn-christmas-on" onclick="ToggleChristmasTheme(true)">On</button>
@@ -2382,7 +2390,7 @@ strong:hover {
       { name: "Chicken Merge 2", url: "https://gaming-escape.github.io/public/assets/games/chicken-merge-2/index.html", image: "https://img.poki-cdn.com/cdn-cgi/image/searchQuery=78,scq=50,width=1200,height=1200,fit=cover,f=png/d607dd571ef6732de82621d1b29afbbb/chicken-merge-2-logo.png" },
       { name: "Bart Bash", url: "https://genizymath.github.io/iframe/775-fix.html", image: "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/775.png",},
             { name: "Bad Ice Cream", url: "http://genizymath.github.io/iframe/269-f.html", image: "https://www4.minijuegosgratis.com/v3/games/thumbnails/16925_7_sq.jpg" },
-      { name: "Ultrakill", url: "https://classroomlesson.github.io/basic-ruffle-player/html/ultrakill/index.html", image: "https://assets-prd.ignimgs.com/2022/04/08/ultrakill-1649459578320.jpg", servers: [ { name: "Server 1 (Default)", url: "https://classroomlesson.github.io/basic-ruffle-player/html/ultrakill/index.html", }, {name: "Server 2", url: "https://db.duckmath.org/html/ultrakill/"},],},
+      { name: "ULTRAKILL", url: "https://classroomlesson.github.io/basic-ruffle-player/html/ultrakill/index.html", image: "https://assets-prd.ignimgs.com/2022/04/08/ultrakill-1649459578320.jpg", servers: [ { name: "Server 1 (Default)", url: "https://classroomlesson.github.io/basic-ruffle-player/html/ultrakill/index.html", }, {name: "Server 2", url: "https://db.duckmath.org/html/ultrakill/"},],},
       { name: "Chrome Dino", url: "https://3kh0.bitbucket.io/projects/chrome-dino/index.html", image: "https://cdn.jsdelivr.net/gh/DogeNetwork/v5-assets/img/chromedino.webp" },
       { name: "Buildnow.gg", url: "https://gr4ys0n.github.io/public/assets/games/BuildNowGG/index.html", image: "https://gr4ys0n.github.io/public/assets/images/buildnowgg.webp" },
       { name: "Stickman and Guns", url: "https://redtide-stack.github.io/zeroOS-assets/stickmanguns.html", image: "https://imgs.crazygames.com/stickman-and-guns_1x1/20250721145119/stickman-and-guns_1x1-cover?metadata=none&quality=60&width=138" },
@@ -2400,7 +2408,7 @@ strong:hover {
       { name: "Crazy Cars", url: "https://roblox-unblock.github.io/r4/crazy-cars/", image: "https://cdn-1.webcatalog.io/catalog/poki-crazy-cars/poki-crazy-cars-icon-filled-256.png?v=1714778275521" },
       { name: "Happy Wheels", url: "https://block-blast-pro.github.io/lesson83/lesson-2128", image: "https://img.poki-cdn.com/cdn-cgi/image/searchQuery=78,scq=50,width=1200,height=1200,fit=cover,f=png/bdeea6562dcab80a1905969266b0de38/happy-wheels-logo.png" },
       { name: "Drive Mad", url: "https://www.swordslasher.com/games/drive-mad/game.html", image: "https://azgames.io/upload/imgs/drivemad.png" },
-      { name: "Drive Mad (Poki)", url: "https://55gms.com/misc/drive-mad/", image: "https://play-lh.googleusercontent.com/vJwCnKoOl9hnyPOphqx0pXXQXRhcX9f747VaJ1GRUldEKTYclYEoZZC0pkgOw3hPXqM=w240-h480-rw" },
+      { name: "Drive Mad (Poki)", url: "https://ethanyo.freetls.fastly.net/misc/drive-mad/index.html", image: "https://play-lh.googleusercontent.com/vJwCnKoOl9hnyPOphqx0pXXQXRhcX9f747VaJ1GRUldEKTYclYEoZZC0pkgOw3hPXqM=w240-h480-rw", servers: [{ name: "Server 1", url: "https://ethanyo.freetls.fastly.net/misc/drive-mad/index.html"}, {name: "Server 2", url: "https://55gms.com/misc/drive-mad/index.html" ,}] },
       { name: "Drive Mad Mod", url: "https://play.fancade.com/63BA239C20C40BF3", image: "https://i.imgur.com/P0ETZci.png" }, 
       { name: "Car Crash Test", url: "https://play.fancade.com/62164F1BE09DA5EB", image: "https://www.fancade.com/images/61E31654BF19D3D8.jpg" },
       { name: "Slow Roads", url: "https://slowroads.io", image: "https://images.rocketgames.io/uploads/games/s/slow-roads-io/slow-roads-io.adda0e.jpg?w=94&dpr=2" },
@@ -2424,7 +2432,6 @@ strong:hover {
       { name: "Fleeing the complex", url: "https://gaming-escape.github.io/public/assets/games/fleeing-the-complex/index.html", image: "https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/4e0cead7fe859cc9ce2a80ea46dd16c8c9be25f574ed2d0b82f27cb911d81b36/fleeing-the-complex-logo.png" },
         ];
         
-        // External catalogs are converted into Kernel's normal game format.
         let ImportedGames = [];
         let AllGames = [...LeGames];
 
@@ -2441,10 +2448,13 @@ strong:hover {
             "Death Run 3D",
             "Krillion",
             "CirclO",
+            "Cayley's Flight Simulator",
+            "ULTRAKILL",
         ];
 
         const LeApps = [
        { name: "Windows 11 in React", url: "https://win11.blueedge.me/", image: "https://win11.blueedge.me/favicon.ico" },
+    //   i js thought turbowarp said Trumpwarp
       { name: "Turbowarp", url: "https://greentidestack.github.io/allassets/turbowarp.html", image: "https://store-images.s-microsoft.com/image/apps.49046.14590360557032091.5972da3f-cebc-43e1-ab2f-7f8dc310fc45.9da6ae81-6d83-49f9-8533-89672c507050?h=307" },
       { name: "Monochrome", url: "https://monochrome.st/", image: "https://monochrome.st/assets/appicon.png", servers: [{ name: "Server 1 (Default)", url: "https://monochrome.st", }, {name: "Server 2", url: "https://monochrome.vercel.app/" },], },
       { name: "YouTube", url: "https://wea-f.github.io/Norepted/watch/", image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/YouTube_full-color_icon_%282017%29.svg/3840px-YouTube_full-color_icon_%282017%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" },
@@ -2559,28 +2569,149 @@ strong:hover {
         "Whatever you do, dont click this text ☠️ Ho ho money 🎅",
         "Forgot my pencil ✏️",
         "Dudeman",
-        "CSS more like ass 🤣",
+        "CSS? more like ass 🤣",
+        "Missed the bus 🚍 Wait what bus",
+        "Ok how did you guys find my yt channel",
+        "this is NOT a LINUX KERNEL",
+        "ubghub.org pls accept kernel 🥺",
+        "Christmas theme!",
+        "My name is",
         "Es muchos frio 🥶❄️",
         "Who tf is giga ni-",
         "Download Chrome today! Browse in the fast lane.",
         "Activate Kernel | Go to settings to activate Kernel",
         "Im praying on my pet tissue someone doesnt click random game and get sent to the suggestion form 🥀",
-        "How to say Thank You in spanish: 🌿 + 🌊 + ",
+        "How to say Thank You in spanish: 🌿 + 🌊 + hazbin hotel",
+        "Hey all kernel users",
+        "i swear if someone snitches 💀",
+        "i better not get flagged for this",
+        "Now with even more html!",
+        "son 618 😭😭😭😭😭",
+        "Made by Chattyice!",
+        ":D",
+        "Technoblade never dies",
+        "Im legit the only one in my school that genuinely plays granny 💀",
+        "WHO asked me to add the hu-",
+        "tortilla games please update :( tortillagames.org",
+        "the pirate token is GONEEE",
+        "pls pirate token :(",
+        "I had a really cool/funny one but i forgot. sorry :(",
+        "Wowel! Towel! Zowel! Powel! Bowel!",
+        "With no brainrot!",
+        "doesnt come with the sussy stuff this time",
+        "dear creator of sodium STOP SKIDDING ME",
+        "if only school could have a power outage for once...",
+        "Running teacher_mute_64.bat...",
+        "Comes with free gta 6 pc mod menu no crap no fake scam No wirus 👉",
+        "goguardian really tried 😭",
+        "I love sm of these 2024 type splash messages",
+        "whoa this is a splash text?",
+        "i forgor",
+        "I swear im not tracking users of ts for me to report 💀",
+        "school is still on the proxy links and not static sites 😂✋",
+        "Since 2026! RIP sunfine site",
+        "brought to you by Chattyice, pissing off your principal since 2023",
+        "Downloading very unintrusive PUA TeacherAnnihalator32bit.exe...",
+        "My beef with the goguardian AI blocking was so bad that i ate the beef.",
+        "Teachers be on some fnaf nonsense on goguardian",
+        "Reporting you to the district IT admins...",
+        "IT admins doing NOTHING all day about the ubg sites bro 😭",
+        "I swear I'm paying attention",
+        "'Ethan are yo okae??' -A certain math teacher, 2026",
+        "ÆEEEEE👶 TIME FOR CRUNCHIES",
+        "Wow lots of new splash messages Wow hi guys Wow",
+        "*insert Wow hi guys sound*",
+        "I swear nobody has taken the tiniest hover over the settings page 😭",
+        "School routine: Open educational tab. Games. Teach on computer. Educational tab. Teach leaves. Games",
+        "Not me when teach (short for teacher) thinks my calc (calculator) is a fone (funny version of Phone)",
+        "Did you know goguardian has zero viewing access of this *FILE*? (also tab cloak)",
+        "Tab cloak me!",
+        "I locked in on these splash msgs bro",
+        "Who used monochrome to play hus huss huss bro what 💀",
+        "In this town everyone goes out partying except YOU! If you thought that was funny",
+        "My hair is flatter than a pancake",
+        "I know",
+        "for the last time I DID NOT MAKE THIS 100% ALL MYSELF",
+        // 
+        "ohhh the weather outside is weathery",
+        "If you ever feel useless dont think of white colored pencils, think of goguardian's scene mode",
+        "Proud to say i have NEVER been late to class",
+        "I used to make 20 new sites a month",
+        "discord.gg/1d0n7h4v34d1sc0rdy37",
+        // i dont have a discord yet
+        // i never will ts site isnt popular
+        "Ima 😭Yeah.😁🎉",
+        "Dont play ultrakill in front of teach",
+        "They gave up on blocking sites they just watch for 'inappropriate' games 😭",
+        "Remember some kids started a black market for proxies and sold them for schools currency 💀",
+        // they got blocked in 2 week
+        "Has anyone looked into this code?",
+        "rip british man from british man website never responded to me back :(",
+        "Oh my gosh period so slayyyy 💅💅💅",
+        "Heh.",
+        "Whats the capital of patawi",
+        "Why hello there",
+        "Theyre out friday night funkin while im in friday night coding",
+        "Is christmas this good?",
+        "I like making sites!!!!!!! 😊😊😊😊",
+        "POV strict parents you use mcdonalds to get to youtube",
+        "Anyone else bypassing ios screentime?",
+        "My phone passcode is 828429 if anyone needs it",
+        "Not notarized by Apple!",
+        "sam altman NEEDS your ram",
+        "ddr5 ram = dead (red) dead redemption 5 confirmed 😵😵",
+        "Operation Meatstick",
+        "Html cafe gallery used to be sus",
+        "Velara games tell me why you have 🌽 in the apps",
+        "Yay",
+        "popcorn kernel for unpopped kernel popcorn kernel popped no pop kernel corn pop!",
+        "I used to not add any tab cloaks",
+        "Si es mucho innocent district compliant site",
+        "Come on el fragilo codebaso only uno weeks till el christmaso break",
+        "Mi el chrome libro has only one page 📄",
+        "I can only beat jumper in gd :(",
+        "come on breadbb pls pirate and web port granny 3 il2cpp is just a hater",
+        "I DO NOT WEB PORT!",
+        "IM NOT WEB PORTING ENTIRETY OF ULTRAKILL 😭",
+        // excluding fraud would be harder i dont even know how to use unity or c# 
+        "Why did the Java programmer need glasses?",
+        "If you get this message, you are fat",
+        "dear school please unblock github and github.io pretty please with a cherry on top",
+        "jkvhnsdojasdxnbjoiasbhgajoisnbfgjoasngsdijgasoiujhjiazksdbdsojigbn",
+        "Sorry ms juhasz.. again",
+        "if someones snitches on this site, i will deny all ownership",
+        "Im sorry skribbl.io doesnt work 😭",
+        "I know who you are",
+        "Unblocked games 67 adfree extra games",
+        "ummmmmmmmmmmmmmmmmm",
+        "HTML + JS only vs. HTML + CSS only",
+        "No illegal stuff",
+        	"Let me think about that",
+        "I am not a fish",
+        "itch.io... *scratch *scratch *scratch *scratch",
+        "Not running executable files!",
+        "DDDDDDDDDDDDDDDDD",
+        "Kernel update december 6: No fun website. Big money website",
+        "As of now, the latest update was christmas theme and granny shooters",
+        "POV playing basket random: Bro these baskets are so random",
+        "Why wont shellshockers work bro",
+        "I know who british man is github.com/1Britishgeeza",
+        "URLs are overrated",
 ];
 
       
-let lastSplashIndex = -1;
+let LastSplash = -1;
 
-function rollSplash() {
+function RollSplash() {
     const el = document.getElementById('splash-msg');
     if (!el || splashMessages.length === 0) return;
 
     let i;
     do {
         i = Math.floor(Math.random() * splashMessages.length);
-    } while (splashMessages.length > 1 && i === lastSplashIndex);
+    } while (splashMessages.length > 1 && i === LastSplash);
 
-    lastSplashIndex = i;
+    LastSplash = i;
     el.textContent = splashMessages[i];
 }
 
@@ -2698,7 +2829,7 @@ function selectGameSource(source) {
     initializeUmmblockedGames('');
     } else if (gridsBuilt.games) {
         const games = getSelectedGameList();
-        buildGrid(sortMode === 'alpha' ? sortGames(games) : games, 'recommended-games-grid');
+        MakeGameGrid(sortMode === 'alpha' ? sortGames(games) : games, 'recommended-games-grid');
     }
 }
 
@@ -2881,7 +3012,7 @@ async function initializeAchromaGames(provider, query = '') {
             : providerData.games;
         if (sortMode === 'alpha') matchingGames = sortGames(matchingGames);
 
-        buildGrid(matchingGames, 'recommended-games-grid');
+        MakeGameGrid(matchingGames, 'recommended-games-grid');
 
         const homeSearch = document.getElementById('search-input');
         if (homeSearch?.value.trim()) onSearchInput({ target: homeSearch });
@@ -2949,7 +3080,7 @@ async function initializePreniteGames(query = '') {
             : preniteGames;
         if (sortMode === 'alpha') matchingGames = sortGames(matchingGames);
 
-        buildGrid(matchingGames, 'recommended-games-grid');
+        MakeGameGrid(matchingGames, 'recommended-games-grid');
     } catch (error) {
         if (requestId !== preniteSearchRequest || selectedGameSource !== 'prenite') return;
         console.error('Could not load the Prenite game catalog:', error);
@@ -3011,7 +3142,7 @@ async function initializeUmmblockedGames(query = '') {
 
         if (sortMode === 'alpha') matchingGames = sortGames(matchingGames);
 
-        buildGrid(matchingGames, 'recommended-games-grid');
+        MakeGameGrid(matchingGames, 'recommended-games-grid');
 
     } catch (error) {
         if (requestId !== ummblockedSearchRequest || selectedGameSource !== 'ummblocked') return;
@@ -3077,12 +3208,12 @@ function goToView(viewName, clickEvent) {
     if (clickEvent && clickEvent.currentTarget) clickEvent.currentTarget.classList.add('active');
 
     if (viewName === 'games' && !gridsBuilt.games) {
-        buildGrid(sortMode === 'alpha' ? sortGames(getSelectedGameList()) : getSelectedGameList(), 'recommended-games-grid');
+        MakeGameGrid(sortMode === 'alpha' ? sortGames(getSelectedGameList()) : getSelectedGameList(), 'recommended-games-grid');
         gridsBuilt.games = true;
     }
 
     if (viewName === 'apps' && !gridsBuilt.apps) {
-        buildGrid(LeApps, 'apps-grid');
+        MakeGameGrid(LeApps, 'apps-grid');
         gridsBuilt.apps = true;
     }
 }
@@ -3145,7 +3276,7 @@ function ToggleBgDots(enabled, save = true) {
         if (constellationContainer) {
             constellationContainer.play();
         } else {
-            initConstellationBG();
+            StartConstellationBG();
         }
     } else if (constellationContainer) {
         constellationContainer.pause();
@@ -3169,7 +3300,7 @@ function CloseConfirmation(enabled, save = true) {
     if (save) persistSettings();
 }
 
-function buildGrid(gamesList, gridElementId) {
+function MakeGameGrid(gamesList, gridElementId) {
     const gridHolder = document.getElementById(gridElementId);
     if (!gridHolder) return;
 
@@ -3199,7 +3330,8 @@ function buildGrid(gamesList, gridElementId) {
             gameImage.dataset.failed = 'true';
             const imageFallback = document.createElement('div');
             imageFallback.className = 'card-img-fallback';
-            imageFallback.innerHTML = '<h4 style="font-weight: normal;">Image unavailable</h4><br><br><h6 style="font-weight: normal;">This is a problem on my end if the selected source is Kernel, otherwise the other game source needs fix this</h6>';
+            // imageFallback.innerHTML = '<h4 style="font-weight: normal;">Image unavailable</h4><br><br><h6 style="font-weight: normal;">This is a problem on my end if the selected source is Kernel, otherwise the other game source needs fix this</h6>';
+            imageFallback.innerHTML = '<img src="https://google.com/favicon.ico>';
             gameTile.insertBefore(imageFallback, gameNameText);
             gameImage.remove();
         });
@@ -3255,12 +3387,12 @@ function OpenRandomApp() {
             const normalizedSearch = searchText.trim().toLowerCase();
             let matchingItems = normalizedSearch ? itemsToFilter.filter(item => item.name.toLowerCase().includes(normalizedSearch)) : itemsToFilter;
             if (gridElementId === 'recommended-games-grid' && sortMode === 'alpha') matchingItems = sortGames(matchingItems);
-            buildGrid(matchingItems, gridElementId);
+            MakeGameGrid(matchingItems, gridElementId);
         }
 
         let currentSuggestions = [];
 let selectedSearchResult = 0;
-let currentSearchResults = [];
+let CurrentResults = [];
 
 function onSearchInput(e) {
     const userText = e.target.value.trim();
@@ -3271,7 +3403,7 @@ function onSearchInput(e) {
     if (!searchQuery) {
           suggestionsList.innerHTML = '';
         currentSuggestions = [];
-        currentSearchResults = [];
+        CurrentResults = [];
         selectedSearchResult = 0;
         return;
     }
@@ -3289,7 +3421,7 @@ function onSearchInput(e) {
         : `Search Google for \"${userText}\"`;
     const matchingResults = [...settingMatches, ...gameMatches, ...appMatches];
 
-    currentSearchResults = [
+    CurrentResults = [
         ...matchingResults.slice(0, 7),
         { tag: looksLikeUrl ? 'URL' : 'Web', resultType: 'fallback', name: fallbackLabel },
         ...(gameMatches.length === 0 ? [{
@@ -3299,9 +3431,9 @@ function onSearchInput(e) {
         }] : [])
     ];
 
-    currentSuggestions = currentSearchResults;
+    currentSuggestions = CurrentResults;
     selectedSearchResult = 0;
-    renderKernelSearchResults();
+    ShowKernelResults();
 }
 
 let logoClicks = 0;
@@ -3311,7 +3443,6 @@ function DefNotEasterEgg() {
     logoClicks++;
     clearTimeout(logoClickReset);
     logoClickReset = setTimeout(() => { logoClicks = 0; }, 1500);
-
     if (logoClicks === 10) {
         alert("stop spamming me >:(");
     }
@@ -3322,7 +3453,7 @@ function DefNotEasterEgg() {
         alert("Youll never get to the next message 😈");
     }
     if (logoClicks === 1000) {
-        alert("At least work at mcdonalds atp buddy");
+        alert("Go work at mcdonalds atp");
         // Ik you didnt get to this message stop looking at the code
         // I see you
     }
@@ -3330,13 +3461,13 @@ function DefNotEasterEgg() {
 
 
 // kernel!
-function renderKernelSearchResults() {
+function ShowKernelResults() {
     const resultsHolder = document.getElementById('search-suggestions');
     if (!resultsHolder) return;
 
     resultsHolder.replaceChildren();
 
-    currentSearchResults.forEach((result, index) => {
+    CurrentResults.forEach((result, index) => {
         const item = document.createElement('div');
         item.className = 'search-suggestion-item';
         if (index === selectedSearchResult) item.classList.add('selected');
@@ -3381,7 +3512,7 @@ function renderKernelSearchResults() {
 }
 
 function chooseSearchResult(index) {
-    const result = currentSearchResults[index];
+    const result = CurrentResults[index];
     if (!result) return;
     if (result.resultType === 'setting') {
         closeKernelSearch();
@@ -3481,7 +3612,7 @@ function clearSuggestions() {
     const suggestions = document.getElementById('search-suggestions');
     if (suggestions) suggestions.innerHTML = '';
     currentSuggestions = [];
-    currentSearchResults = [];
+    CurrentResults = [];
     selectedSearchResult = 0;
 }
 
@@ -3493,18 +3624,18 @@ function hideSuggestionsDelayed() {
 
 function onSearchKey(e) {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-        if (!currentSearchResults.length) return;
+        if (!CurrentResults.length) return;
         e.preventDefault();
         const direction = e.key === 'ArrowDown' ? 1 : -1;
-        selectedSearchResult = (selectedSearchResult + direction + currentSearchResults.length) % currentSearchResults.length;
-        renderKernelSearchResults();
+        selectedSearchResult = (selectedSearchResult + direction + CurrentResults.length) % CurrentResults.length;
+        ShowKernelResults();
         return;
     }
     if (e.key !== 'Enter') return;
     const userText = e.target.value.trim();
     if (!userText) return;
     e.preventDefault();
-    if (currentSearchResults.length) {
+    if (CurrentResults.length) {
         chooseSearchResult(selectedSearchResult);
     } else {
         chooseFallback();
@@ -4044,13 +4175,13 @@ function ToggleAZ(mode, save = true) {
     document.getElementById('btn-sort-alpha')?.classList.toggle('active', mode === 'alpha');
 
     if (gridsBuilt.games) {
-        buildGrid(sortMode === 'alpha' ? sortGames(getSelectedGameList()) : getSelectedGameList(), 'recommended-games-grid');
+        MakeGameGrid(sortMode === 'alpha' ? sortGames(getSelectedGameList()) : getSelectedGameList(), 'recommended-games-grid');
     }
 
     if (save) persistSettings();
 }
 
-function updateBrandLogo() {
+function ChangeBrandImg() {
     const logoUrl = christmasThemeEnabled
         ? CHRISTMAS_BRAND_IMAGE
         : (ACCENT_LOGOS[accentMode] || ACCENT_LOGOS.default);
@@ -4077,7 +4208,7 @@ function ToggleChristmasTheme(enabled, save = true) {
     christmasThemeEnabled = enabled;
     document.body.classList.toggle('christmas-theme', enabled);
 
-    updateBrandLogo();
+    ChangeBrandImg();
     updateSiteFavicon();
     refreshConstellationColor();
 
@@ -4089,7 +4220,7 @@ function ToggleChristmasTheme(enabled, save = true) {
 
 function setAccentcolor(name, save = true, customHex) {
     accentMode = name;
-    updateBrandLogo();
+    ChangeBrandImg();
     let base, soft;
 
     if (name === 'custom') {
@@ -4314,10 +4445,10 @@ async function DownloadLatest() {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-    rollSplash();
+    RollSplash();
     restoreSettings();
     RenderRecentlyPlayed();
-    initConstellationBG();
+    StartConstellationBG();
 
     let RecentGames = [];
     try {
@@ -4338,7 +4469,7 @@ window.addEventListener('DOMContentLoaded', () => {
 let constellationContainer = null;
 let constellationLoading = false;
 
-async function initConstellationBG() {
+async function StartConstellationBG() {
     const field = document.getElementById('bg-dots');
     if (!field || !backgroundDotsEnabled || constellationContainer || constellationLoading) return;
     if (!window.tsParticles || typeof window.loadSlim !== 'function') return;
@@ -4357,7 +4488,8 @@ async function initConstellationBG() {
             options: {
                 fullScreen: { enable: false, zIndex: -1 },
                 background: { color: { value: 'transparent' } },
-                fpsLimit: 30,
+                fpsLimit: 50,
+                
                 pauseOnBlur: true,
                 pauseOnOutsideViewport: true,
                 detectRetina: true,
@@ -4372,7 +4504,7 @@ async function initConstellationBG() {
                     },
                     move: {
                         enable: true,
-                        speed: 0.45,
+                        speed: 0.55,
                         direction: 'none',
                         random: true,
                         straight: false,
@@ -4433,7 +4565,7 @@ async function refreshConstellationColor() {
 
     if (!constellationContainer) {
         if (!constellationLoading) {
-            await initConstellationBG();
+            await StartConstellationBG();
         }
         return;
     }
@@ -4740,9 +4872,8 @@ function OpenRecentlyPlayedGame(gameName) {
     if (!game) return;
     LoadEmbed(game.url, game.name, game.servers);
 }
+
 // plis dont delete this
-// shoot dr seuss might have some competition
-// dont miss
 LoadOtherGameSource();
 
 
