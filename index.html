@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="description" content="Kernel is a great unblocked gaming site with all of your needs!">
+      <meta name="description" content="Kernel is a new unblocked gaming site with all of your needs in one place">
     <title>Kernel!</title>
   <link rel="icon" id="site-favicon" href="https://i.imgur.com/gb72NVJ.png">
 
@@ -39,7 +39,7 @@
             color: var(--text-main);
             min-height: 100vh;
             display: flex;
-            zoom: 0.9;
+            zoom: 0.8;
             flex-direction: column;
             overflow-x: hidden;
             user-select: none;
@@ -730,8 +730,8 @@
     position: fixed;
     top: 0;
     left: 0;
-    width: 111.12vw;
-    height: 111.12vh;
+    width: 125vw;
+    height: 125vh;
     background-color: #000;
     z-index: 2000;
     flex-direction: column;
@@ -1049,6 +1049,13 @@
     font-weight: bold;
     cursor: pointer;
 transition: 0.1s all;
+}
+
+.random-game-button svg {
+    transition: 0.2s all ease;
+}
+.random-game-button:hover svg {
+    transform: rotate(-180deg);
 }
 
 .random-game-button:hover:not(:disabled) {
@@ -1982,13 +1989,12 @@ strong:hover {
                     <ul>
                         <li>Added a suggestion form to the games + new servers for some games</li>
                         <li>Ate some cereal</li>
-                        <li>Background particles are a bit speedier</li>
+                        <li>Background particles are a bit speedier and the page is a bit more zoomed out automatically</li>
                         <li>Much new splash messsages. Theyre funny (i think)</li>
-                        <li>Added Monochrome music (srry took this long)</li>
-                      <li>Added Cayley's Flight Sim</li>
-                        <li>Wow</li>
-                        <li>Way better christmas theme!</li>
-                        <li>Settings page is much better (because of a 3rd setting) and so are the game card animations</li>
+                      <li>Added Cayley's Flight Sim & Monochrome Music</li>
+                      <li>Added a new game source, Zenithub (thank you zenithub.pages.dev)</li>
+                      <li>Some other new things i forgot</li>
+                        <li>Suggestion form's existence in the site is more polished and it's in the search results now</li>
                     </ul>
                 </div>
                 
@@ -2032,6 +2038,7 @@ strong:hover {
         <button type="button" class="liquid-ass-btn" data-source="seraph" onclick="selectGameSource('seraph')">Seraph</button>
         <button type="button" class="liquid-ass-btn" data-source="prenite" onclick="selectGameSource('prenite')">Prenite *HUGE*</button>
         <button type="button" class="liquid-ass-btn" data-source="ummblocked" onclick="selectGameSource('ummblocked')">UmmBlocked</button>
+        <button type="button" class="liquid-ass-btn" data-source="zenithub" onclick="selectGameSource('zenithub')">Zenithub</button>
         <button type="button" class="liquid-ass-btn" onclick="LoadEmbed('https://gn-math.dev/games.html', 'GN-Math');">gn-math *likely broken*</button>
         
         
@@ -2083,7 +2090,7 @@ strong:hover {
             <div class="settings-card square">
                 <div>
                     <h3><i class="fa-solid fa-circle-dot" style="margin-right: 5px;"></i>Background Effects</h3>
-                    <p>Toggle the constellations on or off if they cause lag (their interactive effect may not be as smooth but that doesn't mean it's laggy, zooming the page in can lessen the lag)</p>
+                    <p>Toggle the constellations on or off if they cause lag (zooming the page in can lessen the lag if you don't want them off)</p>
                 </div>
                 <div class="config-btn-group">
                     <button class="config-toggle-btn active" id="btn-bg-dots-on" onclick="ToggleBgDots(true)">On</button>
@@ -2165,7 +2172,7 @@ strong:hover {
             <div class="settings-card square">
                 <div>
                     <h3><i class="fa-solid fa-triangle-exclamation" style="margin-right: 5px;"></i>Confirm Before Closing</h3>
-                    <p>Shows a browser warning if you try to close or leave the tab so you don't lose game progress, or make your tab unable to be remotely closed</p>
+                    <p>Shows a browser warning if you try to close or leave the tab so you don't lose game progress, or make your tab unable to be closed by a blocker</p>
                 </div>
                 <div class="config-btn-group">
                     <button class="config-toggle-btn" id="btn-confirm-close-on" onclick="CloseConfirmation(true)">On</button>
@@ -2242,7 +2249,7 @@ strong:hover {
 </button>
 
 <p class="notloading-hint">
-    The game may still be loading from an unofficial source, this button doesn't mean it failed
+    The game may still be loading, this button doesn't mean it failed
 </p>
 
 </div>
@@ -2345,6 +2352,7 @@ strong:hover {
           { name: "3Dash", url: "https://theorytest.help/gm/sunivbgaw98s2nmvao60lhqyhjh0es3f/index.html", image: "https://theorytest.help/images/gd3d.jpg" },
       { name: "Web Dashers", url: "https://web-dashers.github.io", image: "https://avatars.githubusercontent.com/u/273732217?s=280&v=4" },
       { name: "Geometry Dash Lite", url: "https://gaming-escape.github.io/public/assets/games/geometry-dash/index.html", image: "https://play-lh.googleusercontent.com/StEbdIF-rV4EoYfIdaP07zClA50KSs-i9o12kceyecfw8R0nwYfzqV64h3UlEzh_fCqxyNCj7Bb7ro86pfYDsSU=s96", },
+      { name: "Geometry Vector (Wave)", url: "https://db2.mathevolve.com/2026/construct/329/geometry-vector/index.html", image: "https://cdn.jsdelivr.net/gh/mathlesson/mathlesson.github.io/img3/geometry-vector.webp" },
       { name: "Crossy Road", url: "https://gaming-escape.github.io/public/assets/games/crossy-road/index.html", image: "https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=80,height=80,fit=cover,f=auto/76fc1b000203faf71b77a75b10022142/crossy-road-logo.png", },
           { name: "Doge Miner", url: "https://1kh0.github.io/projects/DogeMiner/index.html", image: "https://1kh0.github.io/projects/DogeMiner/img/dogeminer_300x300.png" },
       { name: "Cookie Clicker", url: "https://a6936-19424025.cluster7.canvas-user-content.com/courses/6936~1014013/files/6936~19424025/course%20files/cookie%20clicker/index.html?download=1&inline=1", image: "https://play-lh.googleusercontent.com/Z1MOuuiD05ZN5LkVmMEvKF0mqAc-FknaQ2j8s4dZiO-LSPQX4EEA3RVJdlQEtxe96ok" },
@@ -2566,6 +2574,9 @@ strong:hover {
         "You gotta thank me for being lazy to not add a real proxy along with ads to the site 😀",
         "Im 😹😭 wehn 🎉☠️😁",
         "funky ehhhhhhhhhhhhhhhh",
+        "Damn is 😂🎉",
+        "Damn isn't 😢🎊",
+        "",
         "Whatever you do, dont click this text ☠️ Ho ho money 🎅",
         "Forgot my pencil ✏️",
         "Dudeman",
@@ -2603,8 +2614,7 @@ strong:hover {
         "if only school could have a power outage for once...",
         "Running teacher_mute_64.bat...",
         "Comes with free gta 6 pc mod menu no crap no fake scam No wirus 👉",
-        "goguardian really tried 😭",
-        "I love sm of these 2024 type splash messages",
+        "goguardian really tried",
         "whoa this is a splash text?",
         "i forgor",
         "I swear im not tracking users of ts for me to report 💀",
@@ -2627,23 +2637,19 @@ strong:hover {
         "Did you know goguardian has zero viewing access of this *FILE*? (also tab cloak)",
         "Tab cloak me!",
         "I locked in on these splash msgs bro",
-        "Who used monochrome to play hus huss huss bro what 💀",
-        "In this town everyone goes out partying except YOU! If you thought that was funny",
-        "My hair is flatter than a pancake",
+        "Who used monochrome to play obama have dih bro what",
         "I know",
         "for the last time I DID NOT MAKE THIS 100% ALL MYSELF",
-        // 
+        // and im not a "hacker"
         "ohhh the weather outside is weathery",
-        "If you ever feel useless dont think of white colored pencils, think of goguardian's scene mode",
-        "Proud to say i have NEVER been late to class",
-        "I used to make 20 new sites a month",
+        "I used to make 20 new sites a month and they were all ahh",
         "discord.gg/1d0n7h4v34d1sc0rdy37",
         // i dont have a discord yet
         // i never will ts site isnt popular
         "Ima 😭Yeah.😁🎉",
         "Dont play ultrakill in front of teach",
-        "They gave up on blocking sites they just watch for 'inappropriate' games 😭",
-        "Remember some kids started a black market for proxies and sold them for schools currency 💀",
+        "Teachers gave up on closing game sites they just watch for 'inappropriate' games",
+        "Remember some guys started a black market for proxies 😭",
         // they got blocked in 2 week
         "Has anyone looked into this code?",
         "rip british man from british man website never responded to me back :(",
@@ -2651,7 +2657,6 @@ strong:hover {
         "Heh.",
         "Whats the capital of patawi",
         "Why hello there",
-        "Theyre out friday night funkin while im in friday night coding",
         "Is christmas this good?",
         "I like making sites!!!!!!! 😊😊😊😊",
         "POV strict parents you use mcdonalds to get to youtube",
@@ -2659,32 +2664,30 @@ strong:hover {
         "My phone passcode is 828429 if anyone needs it",
         "Not notarized by Apple!",
         "sam altman NEEDS your ram",
-        "ddr5 ram = dead (red) dead redemption 5 confirmed 😵😵",
         "Operation Meatstick",
         "Html cafe gallery used to be sus",
-        "Velara games tell me why you have 🌽 in the apps",
+        "Velara games would you mind telling us why you have 🌽 in the apps",
         "Yay",
-        "popcorn kernel for unpopped kernel popcorn kernel popped no pop kernel corn pop!",
-        "I used to not add any tab cloaks",
-        "Si es mucho innocent district compliant site",
+        "popcorn kernel for unpopped kernel popcorn kernel popped no pop kernel corn pop",
+        "I used to not add any tab cloaks ",
+        "Si this es mucho innocent district compliant site",
         "Come on el fragilo codebaso only uno weeks till el christmaso break",
         "Mi el chrome libro has only one page 📄",
-        "I can only beat jumper in gd :(",
         "come on breadbb pls pirate and web port granny 3 il2cpp is just a hater",
         "I DO NOT WEB PORT!",
         "IM NOT WEB PORTING ENTIRETY OF ULTRAKILL 😭",
-        // excluding fraud would be harder i dont even know how to use unity or c# 
+        // excluding fraud would be harder i dont even know how to use unity or read c# 
         "Why did the Java programmer need glasses?",
         "If you get this message, you are fat",
         "dear school please unblock github and github.io pretty please with a cherry on top",
         "jkvhnsdojasdxnbjoiasbhgajoisnbfgjoasngsdijgasoiujhjiazksdbdsojigbn",
         "Sorry ms juhasz.. again",
         "if someones snitches on this site, i will deny all ownership",
+        "Theres no way ts gets leaked",
         "Im sorry skribbl.io doesnt work 😭",
         "I know who you are",
         "Unblocked games 67 adfree extra games",
         "ummmmmmmmmmmmmmmmmm",
-        "HTML + JS only vs. HTML + CSS only",
         "No illegal stuff",
         	"Let me think about that",
         "I am not a fish",
@@ -2692,11 +2695,13 @@ strong:hover {
         "Not running executable files!",
         "DDDDDDDDDDDDDDDDD",
         "Kernel update december 6: No fun website. Big money website",
-        "As of now, the latest update was christmas theme and granny shooters",
+        "As of the time im writing this, the latest update was christmas and these messages 😀",
         "POV playing basket random: Bro these baskets are so random",
         "Why wont shellshockers work bro",
         "I know who british man is github.com/1Britishgeeza",
         "URLs are overrated",
+        "I wrote 50% of these at 4 am thats why they arent funny",
+        "I wrote 50% of these at 4 am thats why they arent funny",
 ];
 
       
@@ -2758,7 +2763,8 @@ const source_urls = {
     ugs: 'https://api.spf50krem.com/games/v1/providers/ugs',
     selenite: 'https://api.spf50krem.com/games/v1/providers/selenite',
     truffled: 'https://api.spf50krem.com/games/v1/providers/truffled',
-    seraph: 'https://api.spf50krem.com/games/v1/providers/seraph'
+    seraph: 'https://api.spf50krem.com/games/v1/providers/seraph',
+    zenithub: 'https://zenithub.pages.dev/',
 };
 
 const ACHROMA_BASE_URL = 'https://api.spf50krem.com/';
@@ -2777,6 +2783,11 @@ let preniteSearchRequest = 0;
 let ummblockedGames = [];
 let ummblockedLoadPromise = null;
 let ummblockedSearchRequest = 0;
+let zenithubGames = [];
+let zenithubLoadPromise = null;
+let zenithubSearchRequest = 0;
+const ZENITHUB_BASE_URL = 'https://zenithub.pages.dev/';
+const ZENITHUB_CATALOG_URL = 'https://zenithub.pages.dev/select';
 const PRENITE_BASE_URL = 'https://prenite.tech/';
 let luminInitialized = false;
 let luminInitializing = false;
@@ -2795,12 +2806,13 @@ function getSelectedGameList() {
     if (selectedGameSource === '1kh0') return [...ImportedGames];
     if (selectedGameSource === 'prenite') return [...preniteGames];
     if (selectedGameSource === 'ummblocked') return [...ummblockedGames];
+    if (selectedGameSource === 'zenithub') return [...zenithubGames];
     if (achromaProviders[selectedGameSource]) return [...achromaProviders[selectedGameSource].games];
     return [...LeGames];
 }
 
 function selectGameSource(source) {
-    if (!['kernel', '1kh0', 'lumin', 'prenite', 'ummblocked', ...Object.keys(achromaProviders)].includes(source)) return;
+    if (!['kernel', '1kh0', 'lumin', 'prenite', 'ummblocked', 'zenithub', ...Object.keys(achromaProviders)].includes(source)) return;
     selectedGameSource = source;
 
     document.querySelectorAll('.liquid-ass-btn[data-source]').forEach(button => {
@@ -2815,6 +2827,7 @@ function selectGameSource(source) {
             ? 'Search Lumin games...'
             : source === 'prenite' ? 'Search Prenite games...'
             : source === 'ummblocked' ? 'Search UmmBlocked games...'
+            : source === 'zenithub' ? 'Search Zenithub games...'
             : achromaProviders[source] ? `Search ${achromaProviders[source].name} games...` : 'Search games...';
     }
     if (randomButton) randomButton.disabled = source === 'lumin';
@@ -2827,6 +2840,8 @@ function selectGameSource(source) {
         initializeAchromaGames(source, '');
     } else if (source === 'ummblocked') {
     initializeUmmblockedGames('');
+    }  else if (source === 'zenithub') {
+    initializeZenithubGames(''); 
     } else if (gridsBuilt.games) {
         const games = getSelectedGameList();
         MakeGameGrid(sortMode === 'alpha' ? sortGames(games) : games, 'recommended-games-grid');
@@ -2845,7 +2860,11 @@ function filterGamesBySource(query) {
     if (selectedGameSource === 'ummblocked') {
     initializeUmmblockedGames(query);
     return;
-}
+    }
+    if (selectedGameSource === 'zenithub') {
+    initializeZenithubGames(query);
+    return;
+    }
     if (achromaProviders[selectedGameSource]) {
         initializeAchromaGames(selectedGameSource, query);
         return;
@@ -3151,6 +3170,88 @@ async function initializeUmmblockedGames(query = '') {
     }
 }
 
+async function initializeZenithubGames(query = '') {
+    const grid = document.getElementById('recommended-games-grid');
+    if (!grid) return;
+
+    const requestId = ++zenithubSearchRequest;
+    grid.innerHTML = '<div style="color:var(--text-sub);padding:16px;">Loading Zenithub games...</div>';
+
+    try {
+        if (!zenithubLoadPromise) {
+            zenithubLoadPromise = fetch(ZENITHUB_CATALOG_URL)
+                .then(response => {
+                    if (!response.ok) throw new Error('Zenithub returned ' + response.status);
+                    return response.text();
+                })
+                .then(html => {
+                    const catalogDocument = new DOMParser().parseFromString(html, 'text/html');
+                    const imported = [];
+                    
+                    const gameButtons = catalogDocument.querySelectorAll('[data-title]');
+                    
+
+                    gameButtons.forEach(gameButton => {
+                        const gameName = gameButton.getAttribute('data-title');
+                        const onclick = gameButton.getAttribute('onclick') || '';
+                        const gameLink = onclick.match(/(?:window\.)?location\.href\s*=\s*['"]([^'"]+)['"]/);
+                        const gameImage = gameButton.querySelector('img')?.getAttribute('src');
+                    
+                        if (!gameName || !gameLink) {
+                            console.warn('Skipped Zenithub entry:', gameName, onclick);
+                            return;
+                        }
+                    
+                        let gameUrl = new URL(gameLink[1], ZENITHUB_BASE_URL).href;
+
+                        gameUrl = gameUrl.replace(
+                            '/pages/game-pages/',
+                            '/game-embeds/'
+                        );
+                        const imageUrl = gameImage
+                            ? new URL(gameImage, ZENITHUB_BASE_URL).href
+                            : '';
+                    
+                        const normalized = normalizeImportedGame(gameName, gameUrl, imageUrl);
+                        if (normalized) imported.push(normalized);
+                    });
+                    
+                    zenithubGames = imported;
+
+                    return zenithubGames;
+                })
+                .catch(error => {
+                    zenithubLoadPromise = null;
+                    throw error;
+                });
+        }
+
+        await zenithubLoadPromise;
+
+        if (requestId !== zenithubSearchRequest || selectedGameSource !== 'zenithub') return;
+
+        const normalizedSearch = query.trim().toLowerCase();
+        let matchingGames = normalizedSearch
+            ? zenithubGames.filter(game => game.name.toLowerCase().includes(normalizedSearch))
+            : zenithubGames;
+
+        if (sortMode === 'alpha') matchingGames = sortGames(matchingGames);
+
+        MakeGameGrid(matchingGames, 'recommended-games-grid');
+
+    } catch (error) {
+        if (requestId !== zenithubSearchRequest || selectedGameSource !== 'zenithub') return;
+        console.error('Could not load the Zenithub game catalog:', error);
+        grid.innerHTML = '<div style="color:var(--text-sub);padding:16px;">Could not load Zenithub games. Check the catalog URL and browser console for details.</div>';
+    }
+}
+
+
+
+
+
+
+
 
 async function LoadOtherGameSource() {
     const [oneKh0Result] = await Promise.allSettled([
@@ -3226,24 +3327,22 @@ function CloseConfirm(e) {
 }
 
 document.addEventListener('keydown', (e) => {
-    // closes spotlight search and right click menu
     if (e.key === 'Escape') {
         closeUpdatelog();
         kernelContextMenu?.classList.remove('visible');
         closeKernelSearch();
         return;
     }
-// Cancels all shortcuts if typing inside smth
     const tag = document.activeElement?.tagName;
     const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.isContentEditable;
     if (isTyping) return;
-// spotlight search shortcut
+
     if (e.code === 'Space' && (e.metaKey || e.ctrlKey) && !e.altKey) {
         e.preventDefault();
         openKernelSearch();
         return;
     }
-    // L focuses on the omnibox/search bar
+
     if (e.key.toLowerCase() === 'l') {
         const activeView = document.querySelector('.view.active');
         if (!activeView) return;
@@ -3301,12 +3400,21 @@ function CloseConfirmation(enabled, save = true) {
 }
 
 function MakeGameGrid(gamesList, gridElementId) {
-    const gridHolder = document.getElementById(gridElementId);
-    if (!gridHolder) return;
-
-    gridHolder.innerHTML = '';
-
-    for (const gameZone of gamesList) {
+    const GridHolder = document.getElementById(gridElementId);
+    if (!GridHolder) return;
+    
+    GridHolder.innerHTML = '';
+    
+    let GamesToShow = [...gamesList];
+    
+    if (gridElementId === 'recommended-games-grid' && selectedGameSource === 'kernel') {
+        const suggestionGame = LeGames.find(game => game.name === 'Suggest a Game');
+    
+        GamesToShow = GamesToShow.filter(game => game.name !== 'Suggest a Game');
+    
+        if (suggestionGame) GamesToShow.unshift(suggestionGame);
+    }
+    for (const gameZone of GamesToShow) {
         const gameTile = document.createElement('div');
         gameTile.className = 'game-zone';
         gameTile.onclick = function () {
@@ -3330,8 +3438,8 @@ function MakeGameGrid(gamesList, gridElementId) {
             gameImage.dataset.failed = 'true';
             const imageFallback = document.createElement('div');
             imageFallback.className = 'card-img-fallback';
-            // imageFallback.innerHTML = '<h4 style="font-weight: normal;">Image unavailable</h4><br><br><h6 style="font-weight: normal;">This is a problem on my end if the selected source is Kernel, otherwise the other game source needs fix this</h6>';
-            imageFallback.innerHTML = '<img src="https://google.com/favicon.ico>';
+            imageFallback.innerHTML = '<h4 style="font-weight: normal;">Image unavailable</h4><br><br><h6 style="font-weight: normal;">This image either failed to load or doesnt have one in place for it, this needs to be fixed by the game source</h6>';
+            
             gameTile.insertBefore(imageFallback, gameNameText);
             gameImage.remove();
         });
@@ -3341,7 +3449,7 @@ function MakeGameGrid(gamesList, gridElementId) {
         gameNameText.innerText = gameZone.name || 'Untitled';
         gameTile.appendChild(gameImage);
         gameTile.appendChild(gameNameText);
-        gridHolder.appendChild(gameTile);
+        GridHolder.appendChild(gameTile);
 
         const imageURL = typeof gameZone.image === 'string' ? gameZone.image.trim() : '';
         if (imageURL && !imageURL.includes('encrypted-tbn0.gstatic.com')) {
@@ -3351,13 +3459,22 @@ function MakeGameGrid(gamesList, gridElementId) {
         }
     }
 }
+
 function openRandomGame() {
     if (selectedGameSource === 'lumin') return;
-    const availableGames = getSelectedGameList();
+    let availableGames = getSelectedGameList();
+    if (selectedGameSource === 'kernel') {
+        availableGames = availableGames.filter(game =>
+            game.name !== 'Suggest a Game'
+        );
+    }
+
     if (!availableGames.length) return;
+
     const selectedGame = availableGames[Math.floor(Math.random() * availableGames.length)];
     LoadEmbed(selectedGame.url, selectedGame.name, selectedGame.servers);
 }
+
 
 function OpenFeaturedGm() {
     const availableFeaturedGames = LeGames.filter(game =>
@@ -3428,7 +3545,12 @@ function onSearchInput(e) {
             name: 'No Kernel results found, browse other game sources',
             tag: 'Games',
             resultType: 'game-sources'
-        }] : [])
+        }] : []),
+        ...(gameMatches.length === 0 && selectedGameSource === 'kernel' ? [{
+            ...LeGames.find(game => game.name === 'Suggest a Game'),
+            tag: 'Game',
+            resultType: 'game'
+        }].filter(game => game.name) : [])
     ];
 
     currentSuggestions = CurrentResults;
