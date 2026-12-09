@@ -9,7 +9,15 @@
   <link rel="icon" id="site-favicon" href="https://i.imgur.com/gb72NVJ.png">
 
   <script src="https://kit.fontawesome.com/686a5a8044.js" crossorigin="anonymous"></script>
+  
+      <script src="https://cdn.jsdelivr.net/npm/tone@15/build/Tone.js"></script>
+      <!--Below mutes the music note of the lights at the top, im not gonna let that happen if someones at max volume-->
+        <script>
+          Tone.getDestination().mute = true;
+        </script>
+        <script type="module" src="https://unpkg.com/christmas-lights?module"></script>
     <style>
+
 @import url('https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
 
 
@@ -1889,9 +1897,21 @@ strong:hover {
   left: 0; 
   margin-left: 23px;
 }
+
+christmas-lights {
+    display: none;
+    pointer-events: none; 
+}
+
+body.christmas-theme christmas-lights {
+    display: block;
+}
+
 </style>
 </head>
 <body>
+    <christmas-lights count="24" colors="classic" twinkle="true" speed="0.6" size="1" offset="0" spacing="64" fit="true"></christmas-lights>
+
   <div class="bg-dots" id="bg-dots" aria-hidden="true"></div>
 
     <div class="context-menu" id="context-menu">
@@ -1995,6 +2015,7 @@ strong:hover {
                       <li>Added a new game source, Zenithub (thank you zenithub.pages.dev)</li>
                       <li>Some other new things i forgot</li>
                         <li>Suggestion form's existence in the site is more polished and it's in the search results now</li>
+                        <li>Added hanging christmas lights at the top (and probably some bugs with it)</li>
                     </ul>
                 </div>
                 
