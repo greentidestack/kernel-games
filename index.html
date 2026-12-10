@@ -1907,6 +1907,12 @@ body.christmas-theme christmas-lights {
     display: block;
 }
 
+.game-source-img {
+    margin-right: 5px; 
+    width: 20px; 
+    height: 20px; 
+    vertical-align: -5px;
+}
 </style>
 </head>
 <body>
@@ -2005,7 +2011,23 @@ body.christmas-theme christmas-lights {
                     </button>
                 </div>
                 <div class="updlog-entry">
-                    <h3>December 6, 2026</h3>
+                    <h3>December 9, 2026</h3>
+                    <ul>
+                        <li>Added images to the game source buttons</li>
+                        <li>Added christmas lights to the top of the site (That was december 8)</li>
+                        <li>A few new splash messages</li>
+                        <li>Added some bugs</li>
+                        <li>Some bug fixes (for example nothing)</li>
+                    </ul>
+                </div>
+                
+                <br>
+                
+                <details class="updlog-entry">
+                    <summary>
+                        <h3>Previous update: Dec 6, 2026</h3>
+                        <div class="liquid-ass-btn" style="width: 205.9px;">Click to show details</div>
+                    </summary>
                     <ul>
                         <li>Added a suggestion form to the games + new servers for some games</li>
                         <li>Ate some cereal</li>
@@ -2015,23 +2037,6 @@ body.christmas-theme christmas-lights {
                       <li>Added a new game source, Zenithub (thank you zenithub.pages.dev)</li>
                       <li>Some other new things i forgot</li>
                         <li>Suggestion form's existence in the site is more polished and it's in the search results now</li>
-                        <li>Added hanging christmas lights at the top (and probably some bugs with it)</li>
-                    </ul>
-                </div>
-                
-                <br>
-                
-                <details class="updlog-entry">
-                    <summary>
-                        <h3>Previous update: Nov 27 2026</h3>
-                        <div class="liquid-ass-btn" style="width: 205.9px;">Click to show details</div>
-                    </summary>
-                    <ul>
-                        <li>New gradient background on the top and bottom corner of the site</li>
-                        <li>Replaced the bg dots with constellations</li>
-                        <li>Icons in the navbar spinnnnnn</li>
-                        <li>Added back 3dash</li>
-                        <li>Added a working mirror of Krillion</li>
                     </ul>
                 </details>
         
@@ -2048,19 +2053,19 @@ body.christmas-theme christmas-lights {
     </div>
     <div class="games-source-row">
         <span class="games-source-label">Game Sources</span>
-        <button type="button" class="liquid-ass-btn active" data-source="kernel" onclick="selectGameSource('kernel')">Kernel</button>
-        <button type="button" class="liquid-ass-btn" data-source="1kh0" onclick="selectGameSource('1kh0')">1kh0</button>
-        <button type="button" class="liquid-ass-btn" data-source="lumin" onclick="selectGameSource('lumin')">Lumin *huge*</button>
-        <button type="button" class="liquid-ass-btn" data-source="quasar" onclick="selectGameSource('quasar')">Quasar</button>
-        <button type="button" class="liquid-ass-btn" data-source="ckv" onclick="selectGameSource('ckv')">CKV</button>
-        <button type="button" class="liquid-ass-btn" data-source="ugs" onclick="selectGameSource('ugs')">UGS *huge*</button>
-        <button type="button" class="liquid-ass-btn" data-source="selenite" onclick="selectGameSource('selenite')">Selenite</button>
-        <button type="button" class="liquid-ass-btn" data-source="truffled" onclick="selectGameSource('truffled')">Truffled</button>
-        <button type="button" class="liquid-ass-btn" data-source="seraph" onclick="selectGameSource('seraph')">Seraph</button>
-        <button type="button" class="liquid-ass-btn" data-source="prenite" onclick="selectGameSource('prenite')">Prenite *HUGE*</button>
-        <button type="button" class="liquid-ass-btn" data-source="ummblocked" onclick="selectGameSource('ummblocked')">UmmBlocked</button>
-        <button type="button" class="liquid-ass-btn" data-source="zenithub" onclick="selectGameSource('zenithub')">Zenithub</button>
-        <button type="button" class="liquid-ass-btn" onclick="LoadEmbed('https://gn-math.dev/games.html', 'GN-Math');">gn-math *likely broken*</button>
+        <button type="button" class="liquid-ass-btn active" data-source="kernel" onclick="selectGameSource('kernel')"><img src="https://i.imgur.com/gb72NVJ.png" class="game-source-img">Kernel</button>
+        <button type="button" class="liquid-ass-btn" data-source="1kh0" onclick="selectGameSource('1kh0')"><img src="https://1kh0.github.io/favicon.ico" class="game-source-img">1kh0</button>
+        <button type="button" class="liquid-ass-btn" data-source="lumin" onclick="selectGameSource('lumin')"><img src="https://luminsdk.com/favicon.ico?favicon.0x3dzn~oxb6tn.ico" class="game-source-img">Lumin *huge*</button>
+        <button type="button" class="liquid-ass-btn" data-source="quasar" onclick="selectGameSource('quasar')">(?) Quasar</button>
+        <button type="button" class="liquid-ass-btn" data-source="ckv" onclick="selectGameSource('ckv')"><img class="game-source-img" src="https://wanocapy.github.io/ChickenKingsVault/favicon.png">CKV</button>
+        <button type="button" class="liquid-ass-btn" data-source="ugs" onclick="selectGameSource('ugs')">(?) UGS *huge*</button>
+        <button type="button" class="liquid-ass-btn" data-source="selenite" onclick="selectGameSource('selenite')"><img class="game-source-img" src="https://mathplanet.com/Media/0lvdlupa/mathplanet_favicon.png">Selenite</button>
+        <button type="button" class="liquid-ass-btn" data-source="truffled" onclick="selectGameSource('truffled')"><img src="https://truffled.lol/png/logo.png" class="game-source-img">Truffled</button>
+        <button type="button" class="liquid-ass-btn" data-source="seraph" onclick="selectGameSource('seraph')"><img src="https://joemama980.github.io/images/ico.ico" class="game-source-img">Seraph</button>
+        <button type="button" class="liquid-ass-btn" data-source="prenite" onclick="selectGameSource('prenite')"><img src="https://prenite.tech/assets/images/logo.png" class="game-source-img">Prenite *HUGE*</button>
+        <button type="button" class="liquid-ass-btn" data-source="ummblocked" onclick="selectGameSource('ummblocked')"><img src="https://i.imgur.com/ZWvI8Sz.png" class="game-source-img">UmmBlocked</button>
+        <button type="button" class="liquid-ass-btn" data-source="zenithub" onclick="selectGameSource('zenithub')"><img src="https://zenithub.pages.dev/favicon.ico" class="game-source-img">Zenithub</button>
+        <button type="button" class="liquid-ass-btn" onclick="LoadEmbed('https://gn-math.dev/games.html', 'GN-Math');"><img src="https://prismusercontent.com/discord/icons/1350570697554001972/a_9442def6caa913ca5e530329522ff098.png?size=512" class="game-source-img">gn-math *likely broken*</button>
         
         
         <div class="info-icon-wrap">
@@ -2723,6 +2728,21 @@ body.christmas-theme christmas-lights {
         "URLs are overrated",
         "I wrote 50% of these at 4 am thats why they arent funny",
         "I wrote 50% of these at 4 am thats why they arent funny",
+        "Cold as ice. eat some rice",
+        "??????????????????????",
+        "Insert splash message",
+        "Thx stack overflow!",
+        "Running Kernel.exe...",
+        "Please type in the card",
+        "No fun mode",
+        "'My name is gustavo'",
+        // thats not my actual name please dont say hi gustavo in the form
+        "How do i decompile goguardian",
+        "the school managed to disable ai overview on google 😭😭",
+        "Its not a bug, its a feature",
+        "Hello is this AppleCare",
+        "United breaks guitars!",
+        "Thats me",
 ];
 
       
@@ -2814,14 +2834,18 @@ let luminInitialized = false;
 let luminInitializing = false;
 let luminSearchRequest = 0;
 
-function normalizeImportedGame(name, url, image) {
-    if (!name || !url) return null;
+
+function CompatibilizeExternalGame(name, url, image) {
+    const GameName = String(name || '').trim();
+    const GameUrl = String(url || '').trim();
+    if (!GameName || !GameUrl) return null;
     return {
-        name: String(name).trim(),
-        url: String(url).trim(),
+        name: GameName,
+        url: GameUrl,
         image: typeof image === 'string' ? image.trim() : ''
     };
 }
+
 
 function getSelectedGameList() {
     if (selectedGameSource === '1kh0') return [...ImportedGames];
@@ -3014,18 +3038,18 @@ async function initializeAchromaGames(provider, query = '') {
                             return;
                         }
 
-                        const normalized = normalizeImportedGame(game.name, launchUrl, imageUrl);
+                        const normalized = CompatibilizeExternalGame(game.name, launchUrl, imageUrl);
                         if (normalized) imported.push(normalized);
                     });
 
-                    const knownNames = new Set([
+                    const KnownNames = new Set([
                         ...LeGames.map(game => game.name.toLowerCase()),
                         ...ImportedGames.map(game => game.name.toLowerCase())
                     ]);
                     providerData.games = imported.filter(game => {
                         const key = game.name.toLowerCase();
-                        if (knownNames.has(key)) return false;
-                        knownNames.add(key);
+                        if (KnownNames.has(key)) return false;
+                        KnownNames.add(key);
                         return true;
                     });
 
@@ -3054,8 +3078,8 @@ async function initializeAchromaGames(provider, query = '') {
 
         MakeGameGrid(matchingGames, 'recommended-games-grid');
 
-        const homeSearch = document.getElementById('search-input');
-        if (homeSearch?.value.trim()) onSearchInput({ target: homeSearch });
+        const HomeSearch = document.getElementById('search-input');
+        if (HomeSearch?.value.trim()) onSearchInput({ target: HomeSearch });
     } catch (error) {
         if (requestId !== providerData.searchRequest || selectedGameSource !== provider) return;
         console.error(`Could not load the ${providerData.name} game catalog:`, error);
@@ -3097,7 +3121,7 @@ async function initializePreniteGames(query = '') {
                             ? new URL('/search.html', PRENITE_BASE_URL).href
                             : new URL('/assets/projects/' + encodeURIComponent(gameId) + '/index.html', PRENITE_BASE_URL).href;
                         const imageUrl = typeof game.imgSrc === 'string' ? game.imgSrc.trim() : '';
-                        const normalized = normalizeImportedGame(game.title, launchUrl, imageUrl);
+                        const normalized = CompatibilizeExternalGame(game.title, launchUrl, imageUrl);
                         if (normalized) imported.push(normalized);
                     });
 
@@ -3153,7 +3177,7 @@ async function initializeUmmblockedGames(query = '') {
                     catalog.forEach(game => {
                         if (!game || typeof game !== 'object') return;
 
-                        const normalized = normalizeImportedGame(
+                        const normalized = CompatibilizeExternalGame(
                             game.name,
                             game.url,
                             game.image
@@ -3233,7 +3257,7 @@ async function initializeZenithubGames(query = '') {
                             ? new URL(gameImage, ZENITHUB_BASE_URL).href
                             : '';
                     
-                        const normalized = normalizeImportedGame(gameName, gameUrl, imageUrl);
+                        const normalized = CompatibilizeExternalGame(gameName, gameUrl, imageUrl);
                         if (normalized) imported.push(normalized);
                     });
                     
@@ -3274,35 +3298,35 @@ async function initializeZenithubGames(query = '') {
 
 
 
-async function LoadOtherGameSource() {
-    const [oneKh0Result] = await Promise.allSettled([
-        fetch(source_urls.oneKh0).then(response => {
-            if (!response.ok) throw new Error('1kh0 returned ' + response.status);
-            return response.json();
-        }),
-    ]);
 
-    if (oneKh0Result.status === 'fulfilled') {
-        const catalog = oneKh0Result.value;
+async function LoadOtherGameSource() {
+    try {
+        const response = await fetch(source_urls.oneKh0);
+        if (!response.ok) throw new Error('1kh0 returned ' + response.status);
+
+        const catalog = await response.json();
         const imported = [];
+
         if (Array.isArray(catalog)) {
             catalog.forEach(game => {
                 const url = game.link ? new URL(game.link, 'https://1kh0.github.io/').href : '';
                 const image = game.imgSrc ? new URL(game.imgSrc, 'https://1kh0.github.io/').href : '';
-                const normalized = normalizeImportedGame(game.title, url, image);
+                const normalized = CompatibilizeExternalGame(game.title, url, image);
                 if (normalized) imported.push(normalized);
             });
         }
-        const knownNames = new Set(LeGames.map(game => game.name.toLowerCase()));
+
+        const KnownNames = new Set(LeGames.map(game => game.name.toLowerCase()));
         ImportedGames = imported.filter(game => {
             const key = game.name.toLowerCase();
-            if (knownNames.has(key)) return false;
-            knownNames.add(key);
+            if (KnownNames.has(key)) return false;
+            KnownNames.add(key);
             return true;
         });
+
         console.log('Loaded 1kh0 games:', ImportedGames.length);
-    } else {
-        console.warn('Could not load the 1kh0 game catalog:', oneKh0Result.reason);
+    } catch (error) {
+        console.warn('Could not load the 1kh0 game catalog:', error);
     }
 
     AllGames = [
@@ -3316,9 +3340,10 @@ async function LoadOtherGameSource() {
         filterGrid(getSelectedGameList(), 'recommended-games-grid', searchText);
     }
 
-    const homeSearch = document.getElementById('search-input');
-    if (homeSearch?.value.trim()) onSearchInput({ target: homeSearch });
+    const HomeSearch = document.getElementById('search-input');
+    if (HomeSearch?.value.trim()) onSearchInput({ target: HomeSearch });
 }
+
 
 function goToView(viewName, clickEvent) {
     kernelContextMenu?.classList.remove('visible');
