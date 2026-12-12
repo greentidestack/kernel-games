@@ -784,9 +784,6 @@
     display: none;
 }
 
-.browser-tabs-shell:has(.browser-tabs-hidden) {
-    display: none;
-}
 
 .browser-tab {
     display: flex;
@@ -929,7 +926,6 @@
     color: var(--text-main);
     border: 1px solid #915050;
     border-radius: 12px;
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
     z-index: 5000;
 }
 
@@ -1931,7 +1927,7 @@ body.christmas-theme christmas-lights {
 
     <div class="kernel-search-overlay" id="kernel-search-overlay" onclick="if (event.target === this) closeKernelSearch()">
         <div class="kernel-search-panel" role="dialog" aria-modal="true" aria-label="Search Kernel">
-            <h2 class="kernel-search-heading"><i class="fa-solid fa-magnifying-glass"></i> Search Kernel</h2>
+            <h2 class="kernel-search-heading"><i class="fa-solid fa-magnifying-glass"></i> Search Kernel!</h2>
             <div id="kernel-search-home-slot"></div>
             <button class="kernel-search-dismiss" onclick="closeKernelSearch()">Close <span>(Esc)</span></button>
         </div>
@@ -2015,8 +2011,9 @@ body.christmas-theme christmas-lights {
                     <ul>
                         <li>Added images to the game source buttons</li>
                         <li>Added christmas lights to the top of the site (That was december 8)</li>
-                        <li>A few new splash messages</li>
+                        <li>A few new splash messages (and a few more december 11)</li>
                         <li>Added some bugs</li>
+                        <li>Removed the browser tabs from the browser and google search (too buggy, half the time it prevented the url from loading)</li>
                         <li>Some bug fixes (for example nothing)</li>
                     </ul>
                 </div>
@@ -2237,20 +2234,10 @@ body.christmas-theme christmas-lights {
 
 <div class="frame-view" id="fullscreen-frame-view">
     <div class="frame-topbar">
-        <div class="browser-tabs-shell">
-            <div class="browser-tabs browser-tabs-hidden" id="browser-tabs"></div>
-            <button class="not-loading-button" id="not-loading-button" onclick="toggleNotLoadingPopup()" title="Troubleshooting"><i class="fa-solid fa-triangle-exclamation"></i>Not loading?</button>
-        </div>
-        <div class="browser-address-row" id="browser-address-row">
-            <input class="browser-address-input" id="browser-address-input" type="text" placeholder="Enter a URL or search..." onkeydown="handleBrowserAddressKey(event)">
-            <div class="frame-controls">
-                <button class="frame-ctrl-btn" onclick="toggleFullscreen()" title="Fullscreen"><i class="fa-solid fa-expand"></i></button>
-                <button class="frame-ctrl-btn" onclick="minimizeFrame()" title="Minimize"><i class="fa-solid fa-minus"></i></button>
-                <button class="frame-ctrl-btn frame-close-btn" onclick="closeFrame()" title="Close"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-    </div>
+
   <div class="game-frame-row" id="game-frame-row">
-            <div class="frame-title-group" id="game-frame-title-group">
+           
+                        <div class="frame-title-group" id="game-frame-title-group">
                 <div class="frame-title" id="frame-title">Game</div>
                 <select class="frame-server-select" id="frame-server-select" onchange="onServerChange(this.value)" style="display:none;"></select>
             </div>
@@ -2441,7 +2428,7 @@ body.christmas-theme christmas-lights {
             
       { name: "Crazy Cars", url: "https://roblox-unblock.github.io/r4/crazy-cars/", image: "https://cdn-1.webcatalog.io/catalog/poki-crazy-cars/poki-crazy-cars-icon-filled-256.png?v=1714778275521" },
       { name: "Happy Wheels", url: "https://block-blast-pro.github.io/lesson83/lesson-2128", image: "https://img.poki-cdn.com/cdn-cgi/image/searchQuery=78,scq=50,width=1200,height=1200,fit=cover,f=png/bdeea6562dcab80a1905969266b0de38/happy-wheels-logo.png" },
-      { name: "Drive Mad", url: "https://www.swordslasher.com/games/drive-mad/game.html", image: "https://azgames.io/upload/imgs/drivemad.png" },
+      { name: "Drive Mad", url: "https://ducky443747.github.io/games/DriveMad/index.html", image: "https://azgames.io/upload/imgs/drivemad.png", servers: [{ name: "Server 1", url: "https://ducky443747.github.io/games/DriveMad/index.html",}, { name: "Server 2", url: "https://drivemadunblocked.io/play/drive-mad/"}] },
       { name: "Drive Mad (Poki)", url: "https://ethanyo.freetls.fastly.net/misc/drive-mad/index.html", image: "https://play-lh.googleusercontent.com/vJwCnKoOl9hnyPOphqx0pXXQXRhcX9f747VaJ1GRUldEKTYclYEoZZC0pkgOw3hPXqM=w240-h480-rw", servers: [{ name: "Server 1", url: "https://ethanyo.freetls.fastly.net/misc/drive-mad/index.html"}, {name: "Server 2", url: "https://55gms.com/misc/drive-mad/index.html" ,}] },
       { name: "Drive Mad Mod", url: "https://play.fancade.com/63BA239C20C40BF3", image: "https://i.imgur.com/P0ETZci.png" }, 
       { name: "Car Crash Test", url: "https://play.fancade.com/62164F1BE09DA5EB", image: "https://www.fancade.com/images/61E31654BF19D3D8.jpg" },
@@ -2469,7 +2456,7 @@ body.christmas-theme christmas-lights {
         let ImportedGames = [];
         let AllGames = [...LeGames];
 
-        const FeaturedGames = [
+        const ElFeaturedGames = [
             "PolyTrack",
             "Granny",
             "Google Snake Mods",
@@ -2480,6 +2467,8 @@ body.christmas-theme christmas-lights {
             // "Bart Bash", RIP bart bash dont work on chromeboo :()
             "Slope",
             "Death Run 3D",
+            "Basket Random",
+            "Sketchbook 0.4",
             "Krillion",
             "CirclO",
             "Cayley's Flight Simulator",
@@ -2602,7 +2591,7 @@ body.christmas-theme christmas-lights {
         "funky ehhhhhhhhhhhhhhhh",
         "Damn is 😂🎉",
         "Damn isn't 😢🎊",
-        "",
+        "BAHAHHAHAHAHAHAH",
         "Whatever you do, dont click this text ☠️ Ho ho money 🎅",
         "Forgot my pencil ✏️",
         "Dudeman",
@@ -2743,6 +2732,35 @@ body.christmas-theme christmas-lights {
         "Hello is this AppleCare",
         "United breaks guitars!",
         "Thats me",
+        "Roblox age verification thought I was 9",
+        "Calculus",
+        "finley lane so tuff",
+        "It's christmas. OOOOOOOOOO",
+        "Holy crap I'm hungry",
+        "No sussy ads, or ads at all",
+        "When hurricane come we climb into tree",
+        "Jamaica we have a bobsled team",
+        "ts lowk pmo icl sybau",
+        "Never play ARTHUR'S NIGHTMARE at 3 AM...",
+        "Never play GRANNY at 3 AM...",
+        "A fully functioning games system! With apps and a browser in a single HTML file! Such innovation!",
+        "A christmas theme! What innovation!",
+        "Add roblox gf simulator plz vro 🙏🙏🙏",
+        "Add roblox minecraft fortnite 🙏",
+        "Is it still christmas?",
+        "NO im not adding proxy links",
+        "Goat simulator is the goat",
+        "I LOVE getting 4 hours of sleep!",
+        "Ms juhasz pls dont block downloads",
+        "'See, she's giving me threats' - Favian 2025",
+        "So, what are your web development skills for this occupation? - ..tab cloak settings",
+        "Shut up you non-compacted math fatass",
+        "This is Kernel",
+        "Read me!",
+        "Not written in SwiftUI",
+        "My pet budgie called you a ferret",
+        "Im typing these at 5 am instead of sleeping",
+        "????????????",
 ];
 
       
@@ -3523,17 +3541,17 @@ function openRandomGame() {
 
 
 function OpenFeaturedGm() {
-    const availableFeaturedGames = LeGames.filter(game =>
-        FeaturedGames.includes(game.name)
+    const availableElFeaturedGames = LeGames.filter(game =>
+        ElFeaturedGames.includes(game.name)
     );
 
-    if (!availableFeaturedGames.length) {
+    if (!availableElFeaturedGames.length) {
         alert("No featured games have been added yet!");
         return;
     }
 
-    const selectedGame = availableFeaturedGames[
-        Math.floor(Math.random() * availableFeaturedGames.length)
+    const selectedGame = availableElFeaturedGames[
+        Math.floor(Math.random() * availableElFeaturedGames.length)
     ];
 
     LoadEmbed(selectedGame.url, selectedGame.name, selectedGame.servers);
@@ -3604,18 +3622,20 @@ function onSearchInput(e) {
     ShowKernelResults();
 }
 
+
 let logoClicks = 0;
 let logoClickReset;
 
 function DefNotEasterEgg() {
     logoClicks++;
+
     clearTimeout(logoClickReset);
-    logoClickReset = setTimeout(() => { logoClicks = 0; }, 1500);
+
     if (logoClicks === 10) {
-        alert("stop spamming me >:(");
+        alert("My name is Kernelly! stop spamming me");
     }
     if (logoClicks === 25) {
-        alert("why are you so obsessed with a png");
+        alert("i said stop it");
     }
     if (logoClicks === 100) {
         alert("Youll never get to the next message 😈");
@@ -3624,8 +3644,15 @@ function DefNotEasterEgg() {
         alert("Go work at mcdonalds atp");
         // Ik you didnt get to this message stop looking at the code
         // I see you
+        logoClicks = 0;
+        return;
     }
+
+    logoClickReset = setTimeout(() => {
+        logoClicks = 0;
+    }, 10000);
 }
+
 
 
 // kernel!
@@ -3748,7 +3775,7 @@ function chooseFallback() {
     const normalized = userText.replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/$/, '').toLowerCase();
     if (normalized === 'now.gg') {
         alert("that one doesnt work, lemme take you to a better one");
-        LoadEmbed('https://nowgg.fun', 'nowgg.fun', undefined, true);
+        LoadEmbed('https://nowgg.fun', 'nowgg.fun', undefined, 'url');
         return;
     }
     if (normalized === 'roblox') {
@@ -3768,10 +3795,10 @@ function chooseFallback() {
         const dest = /^https?:\/\//i.test(userText) ? userText : 'https://' + userText;
         let name = dest;
         try { name = new URL(dest).hostname; } catch (err) {}
-        LoadEmbed(dest, name, undefined, true);
+        LoadEmbed(dest, name, undefined, 'url');
     } else {
        const googleSearchUrl = 'https://www.google.' + 'com/search?igu=1&q=' + encodeURIComponent(userText);
-LoadEmbed(googleSearchUrl, 'Google: ' + userText, undefined, true);
+LoadEmbed(googleSearchUrl, 'Google: ' + userText, undefined, 'url');
 
     }
 }
@@ -3813,8 +3840,6 @@ function onSearchKey(e) {
 
         let currentGameName = '';
         let currentServers = [];
-        let browserTabs = [];
-        let activeBrowserTabId = null;
 
         function showNotLoadingButton() {
     document.getElementById('not-loading-button')?.classList.add('visible');
@@ -3879,8 +3904,7 @@ function setNotLoadingType(type) {
 
     if (type === 'url') {
         title.textContent = "Website isn't loading?";
-        message1.textContent = "Some websites block themselves from being displayed inside embeds or your blocker or district has blocked this site.";
-        message2.textContent = "Check the URL (make sure it includes https://), try opening or searching for it through the homepage omnibox or Spotlight Search, switch wifi networks, or find an alternative link to try.";
+        message1.textContent = "Some websites block themselves from being displayed inside embeds or your blocker or district may have blocked this site. Check the URL, switch wifi networks, or find an alternative (mirror) link to the same site.";
     } else {
         title.textContent = "Game or app isn't loading?";
         message1.textContent = "This game or app may be refusing to load inside an embed, the frame is blocked by your school district or blocker, or this server is unavailable.";
@@ -3902,212 +3926,14 @@ document.addEventListener('click', (e) => {
     popup.classList.remove('active');
 });
 
-function renderBrowserTabs() {
-    const tabsHolder = document.getElementById('browser-tabs');
-    if (!tabsHolder) return;
 
-    tabsHolder.replaceChildren();
-
-    browserTabs.forEach(tab => {
-        const tabElement = document.createElement('div');
-        tabElement.className = 'browser-tab';
-        if (tab.id === activeBrowserTabId) tabElement.classList.add('active');
-        tabElement.title = tab.title || 'New Tab';
-        tabElement.addEventListener('click', () => switchBrowserTab(tab.id));
-
-        const favicon = document.createElement('img');
-        favicon.className = 'browser-tab-favicon';
-        favicon.alt = '';
-        favicon.src = tab.favicon || '';
-        favicon.addEventListener('error', () => { favicon.style.display = 'none'; }, { once: true });
-        tabElement.appendChild(favicon);
-
-        const title = document.createElement('span');
-        title.className = 'browser-tab-title';
-        title.textContent = tab.title || 'New Tab';
-        tabElement.appendChild(title);
-
-        const closeButton = document.createElement('button');
-        closeButton.className = 'browser-tab-close';
-        closeButton.type = 'button';
-        closeButton.title = 'Close tab';
-        closeButton.addEventListener('click', event => {
-            event.stopPropagation();
-            closeBrowserTab(tab.id);
-        });
-
-        const closeIcon = document.createElement('i');
-        closeIcon.className = 'fa-solid fa-xmark';
-        closeButton.appendChild(closeIcon);
-        tabElement.appendChild(closeButton);
-
-        tabsHolder.appendChild(tabElement);
-    });
-
-    const newTabButton = document.createElement('button');
-    newTabButton.className = 'browser-tab-new';
-    newTabButton.type = 'button';
-    newTabButton.title = 'New tab';
-    newTabButton.addEventListener('click', createBrowserTab);
-
-    const newTabIcon = document.createElement('i');
-    newTabIcon.className = 'fa-solid fa-plus';
-    newTabButton.appendChild(newTabIcon);
-    tabsHolder.appendChild(newTabButton);
-}
-
-function createBrowserTabFrame(tab) {
-    const frameHolder = document.getElementById('frame-canvas-wrapper');
-    if (!frameHolder || !tab) return null;
-
-    const actualDest = tab.url || 'https://www.google.com/webhp?igu=1';
-    let frameElement;
-
-    if (loaderMode === 'object') {
-        frameElement = document.createElement('object');
-        frameElement.data = actualDest;
-        frameElement.type = 'text/html';
-    } else {
-        frameElement = document.createElement('embed');
-        frameElement.src = actualDest;
-    }
-
-    frameElement.className = 'frame-element browser-tab-frame';
-    frameElement.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups');
-    frameHolder.appendChild(frameElement);
-    tab.frameElement = frameElement;
-    return frameElement;
-}
-
-function showBrowserTab(tab) {
-    if (!tab) return;
-
-    const frameHolder = document.getElementById('frame-canvas-wrapper');
-    if (!frameHolder) return;
-
-    if (!tab.frameElement) createBrowserTabFrame(tab);
-
-    browserTabs.forEach(browserTab => {
-        if (browserTab.frameElement) browserTab.frameElement.classList.remove('active');
-    });
-
-    if (tab.frameElement) tab.frameElement.classList.add('active');
-
-    const addressInput = document.getElementById('browser-address-input');
-    if (addressInput) addressInput.value = tab.url;
-}
-
-function navigateBrowserTab(tab, destination) {
-    if (!tab) return;
-
-    if (tab.frameElement) {
-        tab.frameElement.remove();
-        tab.frameElement = null;
-    }
-
-    tab.url = destination;
-    createBrowserTabFrame(tab);
-    showBrowserTab(tab);
-}
-
-function openInBrowserTab(dest, name) {
-    let favicon = 'https://www.google.com/s2/favicons?domain=google.com&sz=32';
-    try {
-        const siteAddress = new URL(dest);
-        favicon = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(siteAddress.hostname)}&sz=32`;
-    } catch (err) {}
-
-    const tab = {
-        id: 'browser-' + Date.now() + '-' + Math.random().toString(36).slice(2),
-        title: name || 'New Tab',
-        url: dest,
-        favicon
-    };
-
-    browserTabs.push(tab);
-    activeBrowserTabId = tab.id;
-    renderBrowserTabs();
-    showBrowserTab(tab);
-
-    document.getElementById('browser-tabs')?.classList.remove('browser-tabs-hidden');
-    document.getElementById('browser-address-row')?.classList.add('active');
-    document.getElementById('game-frame-row')?.style.setProperty('display', 'none');
-    document.getElementById('fullscreen-frame-view').classList.add('active');
-    document.getElementById('minimized-tab').style.display = 'none';
-    showNotLoadingButton();
-    setNotLoadingType('url');
-}
-
-function createBrowserTab() {
-    openInBrowserTab('https://www.google.com/webhp?igu=1', 'New Tab');
-}
-
-function switchBrowserTab(tabId) {
-    const tab = browserTabs.find(item => item.id === tabId);
-    if (!tab) return;
-    activeBrowserTabId = tabId;
-    renderBrowserTabs();
-    showBrowserTab(tab);
-}
-
-function closeBrowserTab(tabId) {
-    const closingIndex = browserTabs.findIndex(item => item.id === tabId);
-    if (closingIndex === -1) return;
-
-    const closingTab = browserTabs[closingIndex];
-    if (closingTab.frameElement) closingTab.frameElement.remove();
-    browserTabs.splice(closingIndex, 1);
-
-    if (!browserTabs.length) {
-        document.getElementById('not-loading-popup')?.classList.remove('active');
-        closeFrame();
-        return;
-    }
-
-    if (activeBrowserTabId === tabId) {
-        const nextTab = browserTabs[Math.min(closingIndex, browserTabs.length - 1)];
-        activeBrowserTabId = nextTab.id;
-    }
-
-    renderBrowserTabs();
-    const activeTab = browserTabs.find(item => item.id === activeBrowserTabId);
-    showBrowserTab(activeTab);
-}
-
-function handleBrowserAddressKey(e) {
-    if (e.key !== 'Enter') return;
-    const userText = e.target.value.trim();
-    if (!userText) return;
-
-    const activeTab = browserTabs.find(item => item.id === activeBrowserTabId);
-    if (!activeTab) return;
-
-  
-
-    const looksLikeUrl = /^https?:\/\//i.test(userText) || /^[a-z0-9-]+(\.[a-z0-9-]+)+([\/?#].*)?$/i.test(userText);
-    const googleSearchUrl = 'https://www.google.' + 'com/search?igu=1&q=' + encodeURIComponent(userText);
-    const dest = looksLikeUrl ? (/^https?:\/\//i.test(userText) ? userText : 'https://' + userText) : googleSearchUrl;
-
-    let name = dest;
-    try { name = new URL(dest).hostname; } catch (err) {}
-
-    activeTab.title = name;
-    try {
-        const siteAddress = new URL(dest);
-        activeTab.favicon = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(siteAddress.hostname)}&sz=32`;
-    } catch (err) {}
-    navigateBrowserTab(activeTab, dest);
-    renderBrowserTabs();
-    showNotLoadingButton();
-    showBrowserTab(activeTab);
-}
 
 function setFrameScrollLock(locked) {
     document.documentElement.classList.toggle('frame-open', locked);
     document.body.classList.toggle('frame-open', locked);
 }
 
-function LoadEmbed(dest, name, servers, browserTab = false) {
+function LoadEmbed(dest, name, servers, frameType = 'game') {
   // fix; some game links have scripts that crash the tab like itch.io when it sees its in an embed,  also gets rid of really long tracking links so the school proxy doesnt flag the link or the file
 if (dest.length > 380) {
     console.warn("blocked, ");
@@ -4115,16 +3941,8 @@ if (dest.length > 380) {
     return;
 }
 
-    if (browserTab) {
-        openInBrowserTab(dest, name);
-        return;
-    }
-    setNotLoadingType('game');
-
-    browserTabs = [];
-    activeBrowserTabId = null;
-    document.getElementById('browser-tabs')?.classList.add('browser-tabs-hidden');
-    document.getElementById('browser-address-row')?.classList.remove('active');
+        setNotLoadingType(frameType);
+    document.getElementById('not-loading-popup')?.classList.remove('active');
     document.getElementById('not-loading-popup')?.classList.remove('active');
     document.getElementById('game-frame-row')?.style.setProperty('display', 'flex');
 
@@ -4231,8 +4049,6 @@ function onServerChange(indexStr) {
         frameHolder.querySelectorAll('.frame-element').forEach(frameElement => frameElement.remove());
     }
 
-    browserTabs = [];
-    activeBrowserTabId = null;
     document.getElementById('fullscreen-frame-view').classList.remove('active');
 
     const tab = document.getElementById('minimized-tab');
@@ -4254,20 +4070,9 @@ function onServerChange(indexStr) {
             const nameEl = document.getElementById('minimized-tab-name');
             const gameIcon = document.getElementById('minimized-game-icon');
             const siteFavicon = document.getElementById('minimized-site-favicon');
-            const activeTab = browserTabs.find(item => item.id === activeBrowserTabId);
-
-            if (activeTab) {
-                if (nameEl) nameEl.textContent = activeTab.title || 'New Tab';
-                if (gameIcon) gameIcon.style.display = 'none';
-                if (siteFavicon) {
-                    siteFavicon.src = activeTab.favicon || '';
-                    siteFavicon.style.display = 'block';
-                }
-            } else {
-                if (nameEl) nameEl.textContent = currentGameName || 'Game';
-                if (gameIcon) gameIcon.style.display = 'block';
-                if (siteFavicon) siteFavicon.style.display = 'none';
-            }
+            if (nameEl) nameEl.textContent = currentGameName || 'Game';
+            if (gameIcon) gameIcon.style.display = 'block';
+            if (siteFavicon) siteFavicon.style.display = 'none';
 
             if (minimizedHolder) minimizedHolder.style.display = 'flex';
         }
