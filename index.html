@@ -2010,6 +2010,7 @@ body.christmas-theme christmas-lights {
                     <h3>December 9, 2026</h3>
                     <ul>
                         <li>Added images to the game source buttons</li>
+                        <li>Some games now have warnings at the top if they take long to load</li>
                         <li>Added christmas lights to the top of the site (That was december 8)</li>
                         <li>A FULL angry birds space port, and a veeeery broken granny 3 (almost unplayable)</li>
                         <li>A few new splash messages (and a few more december 11)</li>
@@ -2243,6 +2244,10 @@ body.christmas-theme christmas-lights {
                 <select class="frame-server-select" id="frame-server-select" onchange="onServerChange(this.value)" style="display:none;"></select>
             </div>
             <div class="frame-controls" id="game-frame-controls">
+                <span id="slow-load-warning" style="display: none; align-items: center; gap: 5px; color: white; font-size: 14px; white-space: nowrap;">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                Takes a long time to load, be patient
+            </span>
                 <button class="frame-ctrl-btn" style="width: 150px"  onclick="QuickCloak()"><i class="fa-solid fa-graduation-cap" style="margin-right: 3px;"></i> Quick Tab Cloak</button>
                 <button class="frame-ctrl-btn" onclick="toggleFullscreen()" title="Fullscreen"><i class="fa-solid fa-expand"></i></button>
                 <button class="frame-ctrl-btn" onclick="minimizeFrame()" title="Minimize"><i class="fa-solid fa-minus"></i></button>
@@ -2300,11 +2305,11 @@ body.christmas-theme christmas-lights {
                 { name: "PC Version", url: "https://serumos.best/_o/d/asset/b/90-fix2.html" },
               { name: "PC Version 2", url: "https://greentidestack.github.io/granny-webport-fork/" },
              ]},
-                    { name: "Granny Chapter 2", url: "https://cdn.myunblockedgames.com/games/granny-2/index.html", image: "https://play-lh.googleusercontent.com/X_9WQbosx62FK2V2BK1Tuh2f3FuwyhrznBBodZ6nxGphIC0PwU0YxTVDRpOhbVKquz4UzgZ4SbjwQhVYOvEGnA", servers: [
+                    { name: "Granny Chapter 2", url: "https://cdn.myunblockedgames.com/games/granny-2/index.html", image: "https://play-lh.googleusercontent.com/X_9WQbosx62FK2V2BK1Tuh2f3FuwyhrznBBodZ6nxGphIC0PwU0YxTVDRpOhbVKquz4UzgZ4SbjwQhVYOvEGnA", warning: true, servers: [
             { name: "Server 1 (Default)", url: "https://cdn.myunblockedgames.com/games/granny-2/index.html" },
             { name: "PC version", url: "https://cdn.vietdp.com/file/vietdp-games/games/t52025/granny-horror-2/index.html" },
             ]}, 
-            { name: "Granny 3", url: "https://playobsidian.com/cdn/assets/html/df22abbd-9c33-4cce-88f8-9533ac49e42e/1/index.html", image: "https://play-lh.googleusercontent.com/FTsaARkE4CofFloYKDvfVuM11RRnOWITPFHVfGl2Ted1Xa-1VjrW2oWknGqXwc0LVlh0zXDDO6-zNSpBqES-" },
+            { name: "Granny 3", url: "https://playobsidian.com/cdn/assets/html/df22abbd-9c33-4cce-88f8-9533ac49e42e/1/index.html", image: "https://play-lh.googleusercontent.com/FTsaARkE4CofFloYKDvfVuM11RRnOWITPFHVfGl2Ted1Xa-1VjrW2oWknGqXwc0LVlh0zXDDO6-zNSpBqES-", warning: true, },
             { name: "Granny Shooters", url: "https://glseries.net/assets/applications/content/shoot-granny/index.html", image: "https://tr.rbxcdn.com/180DAY-41d3b2d1478c0a946f88da688e451b62/150/150/Image/Jpeg/noFilter" },
             { name: "Sketchbook 0.4", url: "https://roblox-unblock.github.io/r8/sketchbook-04/", image: "https://canada1.discourse-cdn.com/flex035/uploads/threejs/original/2X/2/26322e254e5e482acc0970883d347f1eccb2dc2d.jpeg" },
             { name: "Cayley's Flight Simulator", url: "https://lauramionel.github.io/cayley-flight-simulator/", image: "https://lauramionel.github.io/cayley-flight-simulator/docs/hero.jpg" },    
@@ -2389,6 +2394,10 @@ body.christmas-theme christmas-lights {
             { name: "n-gon", url: "https://1kh0.github.io/projects/n-gon/index.html", image: "https://1kh0.github.io/projects/n-gon/bot.png" },
           { name: "OvO", url: "https://geography-lessons-16.pro/g4m3s/ovo/game.html", image: "https://geography-lessons-16.pro/g4m3s/ovo/ovo.png" },
           { name: "OvO Dimensions", url: "https://geography-lessons-16.pro/g4m3s/ovo-dimensions/game.html", image: "https://geography-lessons-16.pro/g4m3s/ovo-dimensions/logo.jpg" },
+          { name: "Angry Birds", url: "https://gaming-escape.github.io/public/assets/games/angry-birds/", image: "https://upload.wikimedia.org/wikipedia/en/2/2d/Angry_Birds_promo_art.png" },
+      { name: "Angry Birds Space", url: "https://toastiest64.github.io/Space/index.html", image: "https://i.imgur.com/JW5j1IU.png", warning: true, servers: [ { name: "Server 1 (FULL GAME)", url: "https://toastiest64.github.io/Space/index.html" }, { name: "Server 2 (small game)", url: "https://en.gameslol.net/data/ruffle/ruffleplay.php?g=76.swf" }, { name: "Server 3 (small game)", url: "https://www.gameflare.com/embed/angry-birds-space-hd/" }, ], },
+      { name: "Angry Birds Seasons", url: "https://toastiest64.github.io/Seasons/index.html", image: "https://i.imgur.com/5XW1g4I.png", warning: true, },
+      { name: "Angry Birds Star Wars", url: "https://toastiest64.github.io/Starwars/index.html", image: "https://static.wikia.nocookie.net/angrybirds/images/1/12/Angry_birds_Star_Wars_Square_Icon.png/revision/latest?cb=20230822214934", warning: true, },
       { name: "Vex 3", url: "https://gaming-escape.github.io/public/assets/games/vex-3/index.html", image: "https://azgames.io/upload/cache/upload/imgs/vex3v-m180x180.jpg" },
       { name: "Vex 4", url: "https://gaming-escape.github.io/public/assets/games/vex-4/index.html", image: "https://kizicdn.com/system/static/thumbs/tile_thumb/5372/thumb150_thumb150_80e6a5ae477f4d4fbcd1ea293d10087d-512x512.jpg?1586010289" },
       { name: "Vex 5", url: "https://gaming-escape.github.io/public/assets/games/vex-5/index.html", image: "https://googlesnake-online.github.io/img/class-493.png" },
@@ -2397,8 +2406,7 @@ body.christmas-theme christmas-lights {
       { name: "A Dance of Fire and Ice", url: "https://roblox-unblock.github.io/r8/a-dance-of-fire-and-ice/", image: "https://roblox-unblock.github.io/thumb/a-dance-of-fire-and-ice.png" },
       { name: "Burrito Bison", url: "https://roblox-unblock.github.io/r7/burrito-bison/", image: "https://roblox-unblock.github.io/thumb/burrito-bison.png" },
       { name: "Among Us", url: "https://classwork-heaven.pages.dev/among-us/", image: "https://img.utdstc.com/icon/015/d1c/015d1cecf14c3ef529e92d788304fe58aa571c4e3ebaf4d78d5eea44f693c844:200" }, 
-      { name: "Angry Birds", url: "https://gaming-escape.github.io/public/assets/games/angry-birds/", image: "https://upload.wikimedia.org/wikipedia/en/2/2d/Angry_Birds_promo_art.png" },
-      { name: "Angry Birds Space", url: "https://toastiest64.github.io/Space/index.html", image: "https://i.imgur.com/JW5j1IU.png", servers: [ { name: "Server 1 (FULL GAME)", url: "https://toastiest64.github.io/Space/index.html" }, { name: "Server 2 (small game)", url: "https://en.gameslol.net/data/ruffle/ruffleplay.php?g=76.swf" }, { name: "Server 3 (small game)", url: "https://www.gameflare.com/embed/angry-birds-space-hd/" }, ], },
+      
       { name: "Flappy Bird", url: "https://roblox-unblock.github.io/r8/flappy-bird-origin/", image: "https://roblox-unblock.github.io/thumb/flappy-bird.png" },
       
       { name: "Subway Surfers", url: "https://geography-lessons-16.pro/g4m3s/subway-surfers/game.html", image: "https://geography-lessons-16.pro/g4m3s/subway-surfers/img/splash.jpg" },
@@ -3950,6 +3958,11 @@ if (dest.length > 380) {
 
     const matchingGame = [...getSelectedGameList(), ...AllGames, ...LeApps].find(it => it.name === name);
     if (matchingGame) addRecentlyPlayed(matchingGame);
+    
+    const slowLoadWarning = document.getElementById('slow-load-warning');
+    if (slowLoadWarning) {
+        slowLoadWarning.style.display = matchingGame?.warning === true || matchingGame?.warning === 'true' ? 'flex' : 'none';
+    }
 
     currentGameName = name || 'Untitled';
     currentServers = (servers && servers.length) ? servers : [];
