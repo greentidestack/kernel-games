@@ -2008,9 +2008,12 @@ body.christmas-theme christmas-lights {
                     </button>
                 </div>
                 <div class="updlog-entry">
-                    <h3>December 9, 2026</h3>
+                    <h3>December 8th to 17th, 2026</h3>
                     <ul>
                         <li>Added images to the game source buttons</li>
+                        <li>FULL ultrakill servers</li>
+                        <li>Ultrakill launcher for any level</li>
+                        <li>Tab close prevention turns on when you open ultrakill</li>
                         <li>Christmas lights are now in front of the navbar</li>
                         <li>Some games now have warnings at the top if they take long to load</li>
                         <li>Added christmas lights to the top of the site (That was december 8)</li>
@@ -2427,7 +2430,7 @@ body.christmas-theme christmas-lights {
       { name: "Chicken Merge 2", url: "https://gaming-escape.github.io/public/assets/games/chicken-merge-2/index.html", image: "https://img.poki-cdn.com/cdn-cgi/image/searchQuery=78,scq=50,width=1200,height=1200,fit=cover,f=png/d607dd571ef6732de82621d1b29afbbb/chicken-merge-2-logo.png" },
       { name: "Bart Bash", url: "https://genizymath.github.io/iframe/775-fix.html", image: "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/775.png",warning: true},
             { name: "Bad Ice Cream", url: "http://genizymath.github.io/iframe/269-f.html", image: "https://www4.minijuegosgratis.com/v3/games/thumbnails/16925_7_sq.jpg" },
-      { name: "ULTRAKILL", url: "https://greentidestack.github.io/ukprerevamp-fork/index.html", image: "https://assets-prd.ignimgs.com/2022/04/08/ultrakill-1649459578320.jpg",warning: true, servers: [ { name: "Server 1 (FULL GAME)", url: "https://greentidestack.github.io/ukprerevamp-fork/index.html" }, { name: "Server 2 (demo)", url: "https://classroomlesson.github.io/basic-ruffle-player/html/ultrakill/index.html", }, {name: "Server 3 (demo)", url: "https://db.duckmath.org/html/ultrakill/"},],},
+      { name: "ULTRAKILL", url: "https://greentidestack.github.io/ultrakill-singlefile-webport/index.html", image: "https://assets-prd.ignimgs.com/2022/04/08/ultrakill-1649459578320.jpg",warning: true, servers: [ { name: "Server 1 (FULL GAME LAUNCHER)", url: "https://greentidestack.github.io/ultrakill-singlefile-webport/index.html" }, { name: "Server 2 (FULL GAME)", url: "https://greentidestack.github.io/ukprerevamp-fork/index.html" }, { name: "Server 3 (demo)", url: "https://classroomlesson.github.io/basic-ruffle-player/html/ultrakill/index.html", }, {name: "Server 4 (demo)", url: "https://db.duckmath.org/html/ultrakill/"},],},
       { name: "Chrome Dino", url: "https://3kh0.bitbucket.io/projects/chrome-dino/index.html", image: "https://cdn.jsdelivr.net/gh/DogeNetwork/v5-assets/img/chromedino.webp" },
       { name: "Buildnow.gg", url: "https://gr4ys0n.github.io/public/assets/games/BuildNowGG/index.html", image: "https://gr4ys0n.github.io/public/assets/images/buildnowgg.webp" },
       { name: "Stickman and Guns", url: "https://redtide-stack.github.io/zeroOS-assets/stickmanguns.html", image: "https://imgs.crazygames.com/stickman-and-guns_1x1/20250721145119/stickman-and-guns_1x1-cover?metadata=none&quality=60&width=138" },
@@ -3964,6 +3967,10 @@ if (dest.length > 380) {
 
     const matchingGame = [...getSelectedGameList(), ...AllGames, ...LeApps].find(it => it.name === name);
     if (matchingGame) addRecentlyPlayed(matchingGame);
+    
+    if (matchingGame?.name?.toLowerCase() === 'ultrakill') {
+        CloseConfirmation(true);
+    }
     
     const slowLoadWarning = document.getElementById('slow-load-warning');
     if (slowLoadWarning) {
